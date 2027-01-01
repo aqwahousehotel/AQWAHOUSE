@@ -1,88 +1,410 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>فرع المنهل | أكوا هاوس</title>
-  <meta name="description" content="تفاصيل الغرف والقاعات والأسعار والتأمين في فرع المنهل التابع لأكوا هاوس." />
-  <link rel="icon" href="images/logo.webp" type="image/webp" />
+  <meta name="referrer" content="no-referrer" />
+  <title>فندق أكوا هاوس — فرع المنهل (مدينة نصر) | دار المياه</title>
+  <meta name="description" content="فندق أكوا هاوس فرع المنهل بمدينة نصر — غرف دابل وتريبل، سويت عادي، سويت VIP، وغرفة تجهيز العروسة." />
+  <link rel="icon" type="image/webp" href="images/logo.webp" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { petrol: '#0A2538', petrolDeep: '#061826', aquaAccent: '#38BDF8', aquaSoft: '#7DD3FC' },
+          fontFamily: { cairo: ['Cairo', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { font-family: 'Cairo', sans-serif; background-color: #061826; color: #F8FAFC; overflow-x: hidden; }
+    .coverflow-stage { perspective: 1200px; transform-style: preserve-3d; }
+    .coverflow-slide {
+      position: absolute; inset: 0; margin: auto; width: 280px; height: 190px;
+      border-radius: 1.25rem; overflow: hidden; border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease; cursor: pointer;
+    }
+    @media (min-width: 640px) { .coverflow-slide { width: 420px; height: 260px; } }
+    .room-3d-img-box { position: relative; cursor: zoom-in; overflow: hidden; background: rgba(6, 24, 38, 0.85); }
+    .room-3d-img-box .zoom-hint {
+      position: absolute; top: 12px; left: 12px; background: rgba(6, 24, 38, 0.78); color: #7DD3FC;
+      padding: 8px; border-radius: 9999px; border: 1px solid rgba(56, 189, 248, 0.4); pointer-events: none;
+    }
+    .room-thumb { border: 2px solid transparent; border-radius: 0.75rem; overflow: hidden; background: rgba(6, 24, 38, 0.9); padding: 0; width: fit-content; }
+    .room-thumb.active { border-color: #38BDF8; transform: scale(1.04); }
+    .lang-btn.active { background: #38BDF8; color: #061826; }
+  </style>
 </head>
-<body class="bg-slate-950 text-white min-h-screen">
-  <header class="border-b border-white/10 bg-slate-900/80 sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
-      <a href="index.html" class="flex items-center gap-3">
-        <img src="images/logo.webp" alt="شعار أكوا هاوس" class="w-10 h-10 rounded-lg object-cover" />
-        <span class="font-bold">أكوا هاوس — المنهل</span>
-      </a>
-      <nav class="flex items-center gap-4 text-sm">
-        <a href="index.html" class="hover:text-cyan-300">الرئيسية</a>
-        <a href="matrouh.html" class="hover:text-cyan-300">مطروح</a>
-        <a href="ismailia.html" class="hover:text-cyan-300">الإسماعيلية</a>
-      </nav>
+<body class="min-h-screen relative">
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <img src="images/manhal/bg.jpeg" alt="خلفية فرع المنهل" class="w-full h-full object-cover opacity-80" />
+    <div class="absolute inset-0 bg-gradient-to-b from-petrolDeep/60 via-petrol/50 to-petrolDeep/85"></div>
+    <canvas id="bokeh-canvas" class="absolute inset-0 w-full h-full"></canvas>
+  </div>
+
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-petrolDeep/80 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <a href="index.html" class="flex items-center gap-2 text-aquaSoft hover:text-white transition font-semibold text-sm sm:text-base"><i data-lucide="arrow-right" class="w-4 h-4"></i><span data-i18n="home">البوابة الرئيسية</span></a>
+      <div class="hidden sm:flex items-center gap-2">
+        <img src="images/logo.webp" alt="شعار أكوا هاوس" class="w-8 h-8 object-contain rounded-lg border border-aquaAccent/30 bg-white/5 p-0.5" />
+        <span class="font-bold text-white text-sm sm:text-base" data-i18n="nav_title">أكوا هاوس — المنهل</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="flex items-center bg-white/5 border border-white/15 rounded-full p-0.5 text-[11px] font-bold">
+          <button type="button" onclick="setLang('ar')" data-lang="ar" class="lang-btn active px-2 py-1 rounded-full transition cursor-pointer">AR</button>
+          <button type="button" onclick="setLang('en')" data-lang="en" class="lang-btn px-2 py-1 rounded-full text-slate-300 hover:text-white transition cursor-pointer">EN</button>
+          <button type="button" onclick="setLang('fr')" data-lang="fr" class="lang-btn px-2 py-1 rounded-full text-slate-300 hover:text-white transition cursor-pointer">FR</button>
+        </div>
+        <a href="tel:01020984368" class="inline-flex items-center gap-1.5 bg-aquaAccent/15 text-aquaSoft border border-aquaAccent/30 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold"><i data-lucide="phone-call" class="w-3.5 h-3.5"></i><span data-i18n="inquiry">استعلام</span></a>
+      </div>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 py-10 space-y-10">
-    <section class="space-y-2">
-      <h1 class="text-3xl font-extrabold">فرع المنهل</h1>
-      <p class="text-slate-300">غرف مجهزة، قاعات مناسبات، وأسعار واضحة مع التأمين.</p>
-    </section>
+  <section class="pt-10 pb-14 px-4 sm:px-6 text-center max-w-5xl mx-auto">
+    <h1 class="text-3xl sm:text-5xl font-extrabold text-white mb-2" data-i18n="hotel_name">فندق أكوا هاوس</h1>
+    <div class="flex items-center justify-center gap-3 mb-5">
+      <span class="h-px w-10 sm:w-16 bg-gradient-to-l from-aquaAccent to-transparent"></span>
+      <span class="text-aquaSoft text-base sm:text-xl font-semibold" data-i18n="branch_name">فرع المنهل — مدينة نصر</span>
+      <span class="h-px w-10 sm:w-16 bg-gradient-to-r from-aquaAccent to-transparent"></span>
+    </div>
+    <p class="text-slate-300 text-sm sm:text-base mb-8" data-i18n="hero_desc">غرف دابل وتريبل، سويت عادي، سويت VIP بحمامين، وغرفة مخصصة لتجهيز العروسة.</p>
+    <div id="manhalCoverflowWrap" class="relative h-[220px] sm:h-[290px] w-full max-w-4xl mx-auto mb-4">
+      <div id="manhalCoverflow" class="coverflow-stage relative w-full h-full">
+        <div class="coverflow-slide"><img src="images/manhal/cover-1.jpeg" alt="فرع المنهل 1" class="w-full h-full object-cover" /></div>
+        <div class="coverflow-slide"><img src="images/manhal/cover-2.jpeg" alt="فرع المنهل 2" class="w-full h-full object-cover" /></div>
+        <div class="coverflow-slide"><img src="images/manhal/cover-3.jpeg" alt="فرع المنهل 3" class="w-full h-full object-cover" /></div>
+        <div class="coverflow-slide"><img src="images/manhal/cover-4.jpeg" alt="فرع المنهل 4" class="w-full h-full object-cover" /></div>
+      </div>
+      <button type="button" onclick="moveManhalCF(-1)" class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-40 bg-petrolDeep/80 hover:bg-aquaAccent text-white hover:text-petrolDeep p-2.5 rounded-full border border-white/15 cursor-pointer"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+      <button type="button" onclick="moveManhalCF(1)" class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-40 bg-petrolDeep/80 hover:bg-aquaAccent text-white hover:text-petrolDeep p-2.5 rounded-full border border-white/15 cursor-pointer"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+    </div>
+    <div id="manhalCFDots" class="flex items-center justify-center gap-2"></div>
+  </section>
 
-    <section class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <article class="rounded-2xl overflow-hidden bg-slate-900 border border-white/10">
-        <img src="images/home/halls.jpeg" alt="قاعات فرع المنهل" class="w-full h-52 object-cover" />
-        <div class="p-4 space-y-2">
-          <h2 class="font-bold text-lg">القاعات</h2>
-          <p class="text-sm text-slate-400">مساحات مناسبة للاجتماعات والمناسبات.</p>
-          <div class="grid grid-cols-2 gap-2 pt-2 text-center text-xs">
-            <div class="rounded-xl bg-slate-950 p-2.5">السعر: <strong class="text-cyan-300">3,000 ج.م</strong></div>
-            <div class="rounded-xl bg-slate-950 p-2.5">التأمين: <strong class="text-amber-300">1,000 ج.م</strong></div>
+  <section class="py-10 px-4 sm:px-6 max-w-6xl mx-auto space-y-10">
+    <!-- غرفة دابل -->
+    <article class="bg-white/5 border border-white/10 rounded-3xl p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div class="lg:col-span-6 space-y-3">
+        <div class="room-3d-img-box rounded-2xl border border-white/10 h-64 flex items-center justify-center"><img id="doubleMain" src="images/manhal/double-1.jpeg" alt="غرفة دابل" class="max-w-full max-h-full object-contain transition-opacity duration-200" /></div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="swapRoomImg('doubleMain', this, 'images/manhal/double-1.jpeg')" class="room-thumb active"><img src="images/manhal/double-1.jpeg" alt="دابل 1" class="h-14 w-auto object-contain block" /></button>
+          <button type="button" onclick="swapRoomImg('doubleMain', this, 'images/manhal/double-2.jpeg')" class="room-thumb"><img src="images/manhal/double-2.jpeg" alt="دابل 2" class="h-14 w-auto object-contain block" /></button>
+          <button type="button" onclick="swapRoomImg('doubleMain', this, 'images/manhal/double-3.jpeg')" class="room-thumb"><img src="images/manhal/double-3.jpeg" alt="دابل 3" class="h-14 w-auto object-contain block" /></button>
+        </div>
+      </div>
+      <div class="lg:col-span-6 space-y-3"><h3 class="text-2xl font-bold text-white" data-i18n="double_title">غرفة دابل</h3><p class="text-slate-300 text-sm" data-i18n="double_desc">غرفة مزدوجة مريحة ومكيفة ومجهزة بالكامل لإقامة هادئة ومميزة.</p></div>
+    </article>
+
+    <!-- غرفة تريبل -->
+    <article class="bg-white/5 border border-white/10 rounded-3xl p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div class="lg:col-span-6 space-y-3 lg:order-2">
+        <div class="room-3d-img-box rounded-2xl border border-white/10 h-64 flex items-center justify-center"><img id="tripleMain" src="images/manhal/triple-1.jpeg" alt="غرفة تريبل" class="max-w-full max-h-full object-contain transition-opacity duration-200" /></div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="swapRoomImg('tripleMain', this, 'images/manhal/triple-1.jpeg')" class="room-thumb active"><img src="images/manhal/triple-1.jpeg" alt="تريبل 1" class="h-14 w-auto object-contain block" /></button>
+          <button type="button" onclick="swapRoomImg('tripleMain', this, 'images/manhal/triple-2.jpeg')" class="room-thumb"><img src="images/manhal/triple-2.jpeg" alt="تريبل 2" class="h-14 w-auto object-contain block" /></button>
+          <button type="button" onclick="swapRoomImg('tripleMain', this, 'images/manhal/triple-3.jpeg')" class="room-thumb"><img src="images/manhal/triple-3.jpeg" alt="تريبل 3" class="h-14 w-auto object-contain block" /></button>
+        </div>
+      </div>
+      <div class="lg:col-span-6 space-y-3 lg:order-1"><h3 class="text-2xl font-bold text-white" data-i18n="triple_title">غرفة تريبل</h3><p class="text-slate-300 text-sm" data-i18n="triple_desc">غرفة ثلاثية بمساحة مناسبة للأصدقاء أو العائلات الصغيرة، مجهزة بجميع المستلزمات.</p></div>
+    </article>
+
+    <!-- سويت عادي -->
+    <article class="bg-white/5 border border-white/10 rounded-3xl p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div class="lg:col-span-6 space-y-3">
+        <div class="room-3d-img-box rounded-2xl border border-white/10 h-64 flex items-center justify-center"><img id="suiteMain" src="images/manhal/suite-1.jpeg" alt="سويت عادي" class="max-w-full max-h-full object-contain transition-opacity duration-200" /></div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="swapRoomImg('suiteMain', this, 'images/manhal/suite-1.jpeg')" class="room-thumb active"><img src="images/manhal/suite-1.jpeg" alt="سويت 1" class="h-14 w-auto object-contain block" /></button>
+          <button type="button" onclick="swapRoomImg('suiteMain', this, 'images/manhal/suite-2.jpeg')" class="room-thumb"><img src="images/manhal/suite-2.jpeg" alt="سويت 2" class="h-14 w-auto object-contain block" /></button>
+          <button type="button" onclick="swapRoomImg('suiteMain', this, 'images/manhal/suite-3.jpeg')" class="room-thumb"><img src="images/manhal/suite-3.jpeg" alt="سويت 3" class="h-14 w-auto object-contain block" /></button>
+          <button type="button" onclick="swapRoomImg('suiteMain', this, 'images/manhal/suite-4.jpeg')" class="room-thumb"><img src="images/manhal/suite-4.jpeg" alt="سويت 4" class="h-14 w-auto object-contain block" /></button>
+        </div>
+      </div>
+      <div class="lg:col-span-6 space-y-3"><h3 class="text-2xl font-bold text-white" data-i18n="suite_title">سويت عادي</h3><p class="text-slate-300 text-sm" data-i18n="suite_desc">جناح فندقي واسع ومريح يوفر خصوصية عالية وخدمة متميزة طوال فترة الإقامة.</p></div>
+    </article>
+
+    <!-- سويت VIP -->
+    <article class="bg-white/5 border border-white/10 rounded-3xl p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div class="lg:col-span-6 space-y-3 lg:order-2">
+        <div class="room-3d-img-box rounded-2xl border border-white/10 h-64 flex items-center justify-center"><img id="vipMain" src="images/manhal/vip-1.jpeg" alt="سويت VIP" class="max-w-full max-h-full object-contain transition-opacity duration-200" /></div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="swapRoomImg('vipMain', this, 'images/manhal/vip-1.jpeg')" class="room-thumb active"><img src="images/manhal/vip-1.jpeg" alt="VIP 1" class="h-14 w-auto object-contain block" /></button>
+          <button type="button" onclick="swapRoomImg('vipMain', this, 'images/manhal/vip-2.jpeg')" class="room-thumb"><img src="images/manhal/vip-2.jpeg" alt="VIP 2" class="h-14 w-auto object-contain block" /></button>
+          <button type="button" onclick="swapRoomImg('vipMain', this, 'images/manhal/vip-3.jpeg')" class="room-thumb"><img src="images/manhal/vip-3.jpeg" alt="VIP 3" class="h-14 w-auto object-contain block" /></button>
+          <button type="button" onclick="swapRoomImg('vipMain', this, 'images/manhal/vip-4.jpeg')" class="room-thumb"><img src="images/manhal/vip-4.jpeg" alt="VIP 4" class="h-14 w-auto object-contain block" /></button>
+        </div>
+      </div>
+      <div class="lg:col-span-6 space-y-3 lg:order-1"><span class="inline-block bg-amber-500/15 text-amber-300 text-xs font-bold px-3 py-1 rounded-full border border-amber-400/30">VIP</span><h3 class="text-2xl font-bold text-white" data-i18n="vip_title">سويت VIP</h3><p class="text-slate-300 text-sm" data-i18n="vip_desc">جناح فاخر بمساحة واسعة يضم حمامين وأعلى مستوى من التجهيزات والراحة.</p></div>
+    </article>
+
+    <!-- غرفة تجهيز العروسة -->
+    <article class="bg-white/5 border border-white/10 rounded-3xl p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div class="lg:col-span-6 space-y-3">
+        <div class="room-3d-img-box rounded-2xl border border-white/10 h-64 flex items-center justify-center"><img id="brideMain" src="images/manhal/bride-1.jpeg" alt="غرفة تجهيز العروسة" class="max-w-full max-h-full object-contain transition-opacity duration-200" /></div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="swapRoomImg('brideMain', this, 'images/manhal/bride-1.jpeg')" class="room-thumb active"><img src="images/manhal/bride-1.jpeg" alt="عروسة 1" class="h-14 w-auto object-contain block" /></button>
+          <button type="button" onclick="swapRoomImg('brideMain', this, 'images/manhal/bride-2.jpeg')" class="room-thumb"><img src="images/manhal/bride-2.jpeg" alt="عروسة 2" class="h-14 w-auto object-contain block" /></button>
+          <button type="button" onclick="swapRoomImg('brideMain', this, 'images/manhal/bride-3.jpeg')" class="room-thumb"><img src="images/manhal/bride-3.jpeg" alt="عروسة 3" class="h-14 w-auto object-contain block" /></button>
+          <button type="button" onclick="swapRoomImg('brideMain', this, 'images/manhal/bride-4.jpeg')" class="room-thumb"><img src="images/manhal/bride-4.jpeg" alt="عروسة 4" class="h-14 w-auto object-contain block" /></button>
+          <button type="button" onclick="swapRoomImg('brideMain', this, 'images/manhal/bride-5.jpeg')" class="room-thumb"><img src="images/manhal/bride-5.jpeg" alt="عروسة 5" class="h-14 w-auto object-contain block" /></button>
+        </div>
+      </div>
+      <div class="lg:col-span-6 space-y-3"><h3 class="text-2xl font-bold text-white" data-i18n="bride_title">غرفة تجهيز العروسة</h3><p class="text-slate-300 text-sm" data-i18n="bride_desc">غرفة مجهزة خصيصاً بإضاءة ومرايا ومساحة مثالية لتجهيز العروسة وجلسات التصوير.</p></div>
+    </article>
+  </section>
+
+  <section class="py-10 px-4 sm:px-6 max-w-5xl mx-auto">
+    <h2 class="text-2xl font-bold text-white text-center mb-6" data-i18n="rules_title">تعليمات وسياسات فرع المنهل</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-4"><h3 class="font-bold text-white mb-1" data-i18n="rule1_t">الحجز للمصريين فقط</h3><p class="text-slate-300 text-sm" data-i18n="rule1_d">الإقامة والحجز متاحان للمصريين فقط.</p></div>
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-4"><h3 class="font-bold text-white mb-1" data-i18n="rule2_t">إثبات الهوية الرسمي</h3><p class="text-slate-300 text-sm" data-i18n="rule2_d">إحضار بطاقة الرقم القومي السارية عند تسجيل الدخول.</p></div>
+    </div>
+  </section>
+
+  <section class="py-8 px-4 text-center flex flex-wrap items-center justify-center gap-4">
+    <a href="tel:01020984368" class="inline-flex items-center gap-2 bg-aquaAccent hover:bg-sky-300 text-petrolDeep font-bold px-6 py-3 rounded-full transition"><i data-lucide="phone-call" class="w-5 h-5"></i><span>01020984368</span></a>
+  </section>
+
+  <section id="reviews" class="py-12 px-4 sm:px-6 max-w-4xl mx-auto">
+    <div class="bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-8 backdrop-blur-sm shadow-xl">
+      <div class="text-center mb-6">
+        <div class="inline-flex items-center gap-2 bg-aquaAccent/15 text-aquaSoft border border-aquaAccent/30 px-4 py-1 rounded-full text-xs font-bold mb-3"><i data-lucide="message-square-heart" class="w-4 h-4"></i><span data-i18n="reviews_badge">آراء النزلاء</span></div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2" data-i18n="reviews_title">شاركنا رأيك وتجربتك</h2>
+        <p class="text-slate-400 text-sm" data-i18n="reviews_sub">لإضافة تقييمك، يرجى كتابة الاسم ورقم الموبايل أولاً ثم كتابة رأيك.</p>
+      </div>
+      <form id="reviewForm" class="space-y-4 mb-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div><label for="revName" class="block text-sm text-slate-300 mb-1.5"><span data-i18n="lbl_name">الاسم بالكامل</span> <span class="text-rose-400">*</span></label><input id="revName" type="text" required data-i18n-placeholder="ph_name" placeholder="مثال: أحمد محمد" class="w-full bg-petrolDeep border border-white/15 rounded-xl px-4 py-3 text-white text-sm placeholder:text-slate-500 focus:outline-none focus:border-aquaAccent" /></div>
+          <div><label for="revPhone" class="block text-sm text-slate-300 mb-1.5"><span data-i18n="lbl_phone">رقم الموبايل</span> <span class="text-rose-400">*</span></label><input id="revPhone" type="tel" required dir="ltr" placeholder="01XXXXXXXXX" pattern="[0-9+\s\-]{10,15}" class="w-full bg-petrolDeep border border-white/15 rounded-xl px-4 py-3 text-white text-sm text-right placeholder:text-slate-500 focus:outline-none focus:border-aquaAccent" /></div>
+        </div>
+        <div>
+          <label class="block text-sm text-slate-300 mb-1.5" data-i18n="lbl_rating">التقييم</label>
+          <div id="starPicker" class="flex items-center gap-1.5">
+            <button type="button" data-star="1" class="star-btn text-amber-400 hover:scale-110 transition cursor-pointer"><i data-lucide="star" class="w-6 h-6 fill-amber-400"></i></button>
+            <button type="button" data-star="2" class="star-btn text-amber-400 hover:scale-110 transition cursor-pointer"><i data-lucide="star" class="w-6 h-6 fill-amber-400"></i></button>
+            <button type="button" data-star="3" class="star-btn text-amber-400 hover:scale-110 transition cursor-pointer"><i data-lucide="star" class="w-6 h-6 fill-amber-400"></i></button>
+            <button type="button" data-star="4" class="star-btn text-amber-400 hover:scale-110 transition cursor-pointer"><i data-lucide="star" class="w-6 h-6 fill-amber-400"></i></button>
+            <button type="button" data-star="5" class="star-btn text-amber-400 hover:scale-110 transition cursor-pointer"><i data-lucide="star" class="w-6 h-6 fill-amber-400"></i></button>
           </div>
         </div>
-      </article>
+        <div><label for="revText" class="block text-sm text-slate-300 mb-1.5"><span data-i18n="lbl_rev_text">رأيك في الإقامة</span> <span class="text-rose-400">*</span></label><textarea id="revText" rows="3" required data-i18n-placeholder="ph_rev_text" placeholder="اكتب رأيك وتجربتك في فرع المنهل..." class="w-full bg-petrolDeep border border-white/15 rounded-xl px-4 py-3 text-white text-sm placeholder:text-slate-500 focus:outline-none focus:border-aquaAccent resize-none"></textarea></div>
+        <p id="revMsg" class="hidden text-sm font-semibold rounded-xl px-4 py-2.5 text-center"></p>
+        <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-aquaAccent hover:bg-sky-300 text-petrolDeep font-bold px-8 py-3 rounded-full transition shadow-lg cursor-pointer"><i data-lucide="send" class="w-4 h-4"></i><span data-i18n="btn_submit_rev">إرسال الرأي</span></button>
+      </form>
+      <div id="reviewsList" class="space-y-3 border-t border-white/10 pt-6"><p id="noReviewsHint" class="text-slate-400 text-sm text-center" data-i18n="rev_empty">كن أول من يشارك رأيه في فرع المنهل.</p></div>
+    </div>
+  </section>
 
-      <article class="rounded-2xl overflow-hidden bg-slate-900 border border-white/10">
-        <img src="images/al-manhal/room-1.jpeg" alt="غرفة فندقية المنهل" class="w-full h-52 object-cover" />
-        <div class="p-4 space-y-2">
-          <h2 class="font-bold text-lg">غرفة مزدوجة</h2>
-          <p class="text-sm text-slate-400">تكييف، تلفزيون، وخدمة استقبال على مدار الساعة.</p>
-        </div>
-      </article>
+  <footer class="border-t border-white/10 py-6 text-center text-slate-400 text-xs mt-8" data-i18n="footer_text">© 2026 مجمع فنادق أكوا هاوس — فرع المنهل (مدينة نصر)</footer>
 
-      <article class="rounded-2xl overflow-hidden bg-slate-900 border border-white/10">
-        <img src="images/al-manhal/bath-1.jpeg" alt="حمام غرفة المنهل" class="w-full h-52 object-cover" />
-        <div class="p-4 space-y-2">
-          <h2 class="font-bold text-lg">حمام خاص</h2>
-          <p class="text-sm text-slate-400">تشطيب كامل ومستلزمات نظافة يومية.</p>
-        </div>
-      </article>
-    </section>
+  <div id="imgLightbox" onclick="closeLightbox(event)" class="hidden fixed inset-0 z-50 bg-black/90 items-center justify-center p-4">
+    <button type="button" onclick="closeLightbox()" class="absolute top-5 left-5 bg-white/10 text-white p-2.5 rounded-full cursor-pointer"><i data-lucide="x" class="w-6 h-6"></i></button>
+    <div class="max-w-4xl max-h-[85vh] flex flex-col items-center gap-3">
+      <img id="lightboxImg" src="" alt="" class="max-w-full max-h-[75vh] object-contain rounded-xl border border-white/15" />
+      <p id="lightboxCaption" class="text-slate-200 text-sm"></p>
+    </div>
+  </div>
 
-    <section id="prices" class="rounded-2xl bg-slate-900 border border-white/10 p-6 space-y-4">
-      <h2 class="text-2xl font-bold">جدول الأسعار</h2>
-      <p class="text-sm text-slate-400">الأسعار شاملة الإقامة فقط.</p>
-      <div class="overflow-x-auto">
-        <table class="w-full text-right text-sm min-w-[460px]">
-          <thead class="bg-slate-950 text-cyan-300">
-            <tr>
-              <th class="p-3">النوع</th>
-              <th class="p-3">السعة / المدة</th>
-              <th class="p-3">السعر</th>
-              <th class="p-3">التأمين</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-white/10">
-            <tr>
-              <td class="p-3">قاعة</td>
-              <td class="p-3">فترة</td>
-              <td class="p-3">3,000 ج.م</td>
-              <td class="p-3">1,000 ج.م</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-  </main>
+  <script>
+    const I18N = {
+      ar: {
+        home: 'البوابة الرئيسية', nav_title: 'أكوا هاوس — المنهل', inquiry: 'استعلام',
+        hotel_name: 'فندق أكوا هاوس', branch_name: 'فرع المنهل — مدينة نصر',
+        hero_desc: 'غرف دابل وتريبل، سويت عادي، سويت VIP بحمامين، وغرفة مخصصة لتجهيز العروسة.',
+        double_title: 'غرفة دابل', double_desc: 'غرفة مزدوجة مريحة ومكيفة ومجهزة بالكامل لإقامة هادئة ومميزة.',
+        triple_title: 'غرفة تريبل', triple_desc: 'غرفة ثلاثية بمساحة مناسبة للأصدقاء أو العائلات الصغيرة، مجهزة بجميع المستلزمات.',
+        suite_title: 'سويت عادي', suite_desc: 'جناح فندقي واسع ومريح يوفر خصوصية عالية وخدمة متميزة طوال فترة الإقامة.',
+        vip_title: 'سويت VIP', vip_desc: 'جناح فاخر بمساحة واسعة يضم حمامين وأعلى مستوى من التجهيزات والراحة.',
+        bride_title: 'غرفة تجهيز العروسة', bride_desc: 'غرفة مجهزة خصيصاً بإضاءة ومرايا ومساحة مثالية لتجهيز العروسة وجلسات التصوير.',
+        rules_title: 'تعليمات وسياسات فرع المنهل',
+        rule1_t: 'الحجز للمصريين فقط', rule1_d: 'الإقامة والحجز متاحان للمصريين فقط.',
+        rule2_t: 'إثبات الهوية الرسمي', rule2_d: 'إحضار بطاقة الرقم القومي السارية عند تسجيل الدخول.',
+        reviews_badge: 'آراء النزلاء', reviews_title: 'شاركنا رأيك وتجربتك',
+        reviews_sub: 'لإضافة تقييمك، يرجى كتابة الاسم ورقم الموبايل أولاً ثم كتابة رأيك.',
+        lbl_name: 'الاسم بالكامل', ph_name: 'مثال: أحمد محمد', lbl_phone: 'رقم الموبايل', lbl_rating: 'التقييم',
+        lbl_rev_text: 'رأيك في الإقامة', ph_rev_text: 'اكتب رأيك وتجربتك في فرع المنهل...',
+        btn_submit_rev: 'إرسال الرأي', rev_empty: 'كن أول من يشارك رأيه في فرع المنهل.',
+        rev_err: 'من فضلك اكتب الاسم ورقم الموبايل (10 أرقام على الأقل) ورأيك.',
+        rev_ok: 'شكراً لك! تم إضافة رأيك بنجاح.',
+        footer_text: '© 2026 مجمع فنادق أكوا هاوس — فرع المنهل (مدينة نصر)'
+      },
+      en: {
+        home: 'Home Portal', nav_title: 'Aqua House — Al-Manhal', inquiry: 'Inquire',
+        hotel_name: 'Aqua House Hotel', branch_name: 'Al-Manhal Branch — Nasr City',
+        hero_desc: 'Double & triple rooms, standard suite, VIP suite with 2 bathrooms, and bridal prep room.',
+        double_title: 'Double Room', double_desc: 'Comfortable, air-conditioned double room fully equipped for a quiet stay.',
+        triple_title: 'Triple Room', triple_desc: 'Spacious triple room ideal for friends or small families.',
+        suite_title: 'Standard Suite', suite_desc: 'Spacious hotel suite offering high privacy and distinguished service.',
+        vip_title: 'VIP Suite', vip_desc: 'Luxury suite featuring 2 bathrooms and top-tier amenities.',
+        bride_title: 'Bridal Prep Room', bride_desc: 'Specially equipped with lighting, mirrors, and ample space for bridal preparation and photoshoots.',
+        rules_title: 'Al-Manhal Branch Policies',
+        rule1_t: 'Egyptians Only', rule1_d: 'Accommodation and booking are available for Egyptians only.',
+        rule2_t: 'Official ID Required', rule2_d: 'Present a valid National ID upon check-in.',
+        reviews_badge: 'Guest Reviews', reviews_title: 'Share Your Experience',
+        reviews_sub: 'To add your review, please enter your name and mobile number first, then write your feedback.',
+        lbl_name: 'Full Name', ph_name: 'e.g. Ahmed Mohamed', lbl_phone: 'Mobile Number', lbl_rating: 'Rating',
+        lbl_rev_text: 'Your Review', ph_rev_text: 'Write your experience at the Al-Manhal branch...',
+        btn_submit_rev: 'Submit Review', rev_empty: 'Be the first to share your review at the Al-Manhal branch.',
+        rev_err: 'Please enter your name, mobile number (at least 10 digits), and review.',
+        rev_ok: 'Thank you! Your review has been added successfully.',
+        footer_text: '© 2026 Aqua House Hotels — Al-Manhal Branch'
+      },
+      fr: {
+        home: 'Accueil', nav_title: 'Aqua House — Al-Manhal', inquiry: 'Infos',
+        hotel_name: 'Hôtel Aqua House', branch_name: 'Branche Al-Manhal — Nasr City',
+        hero_desc: 'Chambres doubles et triples, suite standard, suite VIP (2 SDB) et chambre mariée.',
+        double_title: 'Chambre Double', double_desc: 'Chambre double confortable et climatisée pour un séjour calme.',
+        triple_title: 'Chambre Triple', triple_desc: 'Chambre triple spacieuse idéale pour amis ou petites familles.',
+        suite_title: 'Suite Standard', suite_desc: 'Suite spacieuse offrant intimité et service de qualité.',
+        vip_title: 'Suite VIP', vip_desc: 'Suite de luxe avec 2 salles de bain et équipements haut de gamme.',
+        bride_title: 'Chambre Préparation Mariée', bride_desc: 'Équipée d’éclairage, miroirs et espace idéal pour la mariée et les séances photo.',
+        rules_title: 'Conditions de la Branche Al-Manhal',
+        rule1_t: 'Égyptiens uniquement', rule1_d: 'Réservé aux Égyptiens uniquement.',
+        rule2_t: 'Pièce d’identité officielle', rule2_d: 'Présentation de la carte d’identité nationale valide à l’arrivée.',
+        reviews_badge: 'Avis Clients', reviews_title: 'Partagez Votre Expérience',
+        reviews_sub: 'Pour laisser un avis, veuillez saisir votre nom et mobile, puis votre commentaire.',
+        lbl_name: 'Nom Complet', ph_name: 'ex: Ahmed Mohamed', lbl_phone: 'Numéro de Mobile', lbl_rating: 'Note',
+        lbl_rev_text: 'Votre Avis', ph_rev_text: 'Partagez votre expérience à la branche Al-Manhal...',
+        btn_submit_rev: 'Envoyer l’avis', rev_empty: 'Soyez le premier à donner votre avis sur la branche Al-Manhal.',
+        rev_err: 'Veuillez saisir votre nom, mobile (10 chiffres min.) et votre avis.',
+        rev_ok: 'Merci ! Votre avis a été ajouté avec succès.',
+        footer_text: '© 2026 Hôtels Aqua House — Branche Al-Manhal'
+      }
+    };
+    let currentLang = 'ar';
+    function t(key) { return (I18N[currentLang] && I18N[currentLang][key]) || I18N.ar[key] || key; }
+
+    window.setLang = function(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[lang] && I18N[lang][key]) el.textContent = I18N[lang][key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (I18N[lang] && I18N[lang][key]) el.placeholder = I18N[lang][key];
+      });
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('img').forEach(img => { img.setAttribute('draggable', 'false'); img.setAttribute('decoding', 'async'); });
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+
+      const mSlides = Array.from(document.querySelectorAll('#manhalCoverflow .coverflow-slide'));
+      const mDots = document.getElementById('manhalCFDots');
+      let mActive = 0, mTimer = null;
+      function renderCF() {
+        const total = mSlides.length, isMobile = window.innerWidth < 640, step = isMobile ? 120 : 210;
+        mSlides.forEach((s, i) => {
+          let diff = i - mActive; if (diff > total / 2) diff -= total; if (diff < -total / 2) diff += total;
+          const abs = Math.abs(diff);
+          if (diff === 0) { s.style.transform = 'translate3d(0,0,60px) scale(1.04)'; s.style.opacity = '1'; s.style.zIndex = '30'; }
+          else if (abs === 1) { const d = diff > 0 ? 1 : -1; s.style.transform = `translate3d(${d * step}px,8px,-70px) scale(0.84) rotateY(${d * -28}deg)`; s.style.opacity = '0.78'; s.style.zIndex = '20'; }
+          else { const d = diff > 0 ? 1 : -1; s.style.transform = `translate3d(${d * step * 1.5}px,18px,-170px) scale(0.68) rotateY(${d * -42}deg)`; s.style.opacity = isMobile ? '0' : '0.4'; s.style.zIndex = '10'; }
+        });
+        if (mDots) { mDots.innerHTML = ''; mSlides.forEach((_, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'h-2 rounded-full transition-all cursor-pointer ' + (i === mActive ? 'w-7 bg-aquaAccent' : 'w-2 bg-white/30'); b.onclick = () => { mActive = i; renderCF(); startCF(); }; mDots.appendChild(b); }); }
+      }
+      window.moveManhalCF = dir => { mActive = (mActive + dir + mSlides.length) % mSlides.length; renderCF(); startCF(); };
+      function startCF() { if (mTimer) clearInterval(mTimer); mTimer = setInterval(() => { mActive = (mActive + 1) % mSlides.length; renderCF(); }, 2000); }
+      if (mSlides.length) { window.addEventListener('resize', renderCF); renderCF(); startCF(); }
+
+      window.swapRoomImg = (id, btn, src) => {
+        const img = document.getElementById(id);
+        if (img) { img.style.opacity = '0.35'; setTimeout(() => { img.src = src; img.style.opacity = '1'; }, 150); }
+        if (btn && btn.parentElement) { btn.parentElement.querySelectorAll('.room-thumb').forEach(t => t.classList.remove('active')); btn.classList.add('active'); }
+      };
+
+      const lb = document.getElementById('imgLightbox'), lbImg = document.getElementById('lightboxImg'), lbCap = document.getElementById('lightboxCaption');
+      window.openLightbox = (src, cap) => { lbImg.src = src; lbCap.textContent = cap || ''; lb.classList.remove('hidden'); lb.classList.add('flex'); document.body.style.overflow = 'hidden'; };
+      window.closeLightbox = e => { if (e && e.target !== lb) return; lb.classList.add('hidden'); lb.classList.remove('flex'); document.body.style.overflow = ''; };
+      document.querySelectorAll('.room-3d-img-box').forEach(box => {
+        const h = document.createElement('div'); h.className = 'zoom-hint'; h.innerHTML = '<i data-lucide="maximize-2" class="w-4 h-4"></i>'; box.appendChild(h);
+        box.addEventListener('click', () => { const img = box.querySelector('img'); if (img) window.openLightbox(img.src, img.alt); });
+      });
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+
+      (function initReviews() {
+        const form = document.getElementById('reviewForm'), nameEl = document.getElementById('revName'), phoneEl = document.getElementById('revPhone'), textEl = document.getElementById('revText'), msgEl = document.getElementById('revMsg'), listEl = document.getElementById('reviewsList'), noHint = document.getElementById('noReviewsHint'), starBtns = Array.from(document.querySelectorAll('#starPicker .star-btn'));
+        if (!form || !listEl) return;
+        let selectedRating = 5;
+        const STORAGE_KEY = 'aqua_house_reviews';
+        const BRANCH_NAME = 'فرع المنهل';
+        function updateStars(val) {
+          selectedRating = val;
+          starBtns.forEach(btn => {
+            const s = Number(btn.getAttribute('data-star')), icon = btn.querySelector('svg, i');
+            if (!icon) return;
+            if (s <= val) { btn.classList.add('text-amber-400'); btn.classList.remove('text-slate-500'); icon.classList.add('fill-amber-400'); }
+            else { btn.classList.remove('text-amber-400'); btn.classList.add('text-slate-500'); icon.classList.remove('fill-amber-400'); }
+          });
+        }
+        starBtns.forEach(btn => btn.addEventListener('click', () => updateStars(Number(btn.getAttribute('data-star')))));
+        function showMsg(text, ok) { msgEl.textContent = text; msgEl.className = 'text-sm font-semibold rounded-xl px-4 py-2.5 text-center ' + (ok ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/30' : 'bg-rose-500/15 text-rose-300 border border-rose-400/30'); }
+        function maskPhone(p) { const c = p.replace(/\s+/g, ''); return c.length <= 4 ? c : c.slice(0, 3) + '****' + c.slice(-3); }
+        function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
+        function renderReviews() {
+          let saved = []; try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (_) { saved = []; }
+          const branchReviews = saved.filter(r => r.branch === BRANCH_NAME);
+          if (!branchReviews.length) { if (noHint) noHint.classList.remove('hidden'); return; }
+          if (noHint) noHint.classList.add('hidden');
+          listEl.querySelectorAll('.review-card').forEach(c => c.remove());
+          branchReviews.forEach(r => {
+            const card = document.createElement('div');
+            card.className = 'review-card bg-petrolDeep/70 border border-white/10 rounded-2xl p-4 space-y-1.5';
+            card.innerHTML = `<div class="flex items-center justify-between gap-2 flex-wrap"><div class="flex items-center gap-2"><span class="font-bold text-white text-sm">${escapeHtml(r.name)}</span><span class="text-xs text-slate-400" dir="ltr">${escapeHtml(maskPhone(r.phone))}</span></div><span class="text-amber-400 text-sm tracking-wide">${'★'.repeat(r.rating) + '☆'.repeat(5 - r.rating)}</span></div><p class="text-slate-300 text-sm leading-relaxed">${escapeHtml(r.text)}</p><p class="text-[11px] text-slate-500">${escapeHtml(r.date || '')}</p>`;
+            listEl.appendChild(card);
+          });
+        }
+        form.addEventListener('submit', e => {
+          e.preventDefault();
+          const name = nameEl.value.trim(), phone = phoneEl.value.trim(), text = textEl.value.trim();
+          if (name.length < 2 || phone.replace(/\D/g, '').length < 10 || text.length < 3) { showMsg(t('rev_err'), false); return; }
+          let saved = []; try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (_) { saved = []; }
+          saved.unshift({ name, phone, branch: BRANCH_NAME, rating: selectedRating, text, date: new Date().toLocaleDateString(currentLang === 'ar' ? 'ar-EG' : currentLang === 'fr' ? 'fr-FR' : 'en-US', { year: 'numeric', month: 'short', day: 'numeric' }) });
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved.slice(0, 50))); } catch (_) {}
+          form.reset(); updateStars(5); showMsg(t('rev_ok'), true); renderReviews();
+        });
+        renderReviews();
+      })();
+
+      (function initBokeh() {
+        const canvas = document.getElementById('bokeh-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let scrollY = 0, targetScrollY = 0, mouseX = 0, mouseY = 0, w = 0, h = 0;
+        const resize = () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; };
+        resize(); window.addEventListener('resize', resize);
+        window.addEventListener('scroll', () => { targetScrollY = window.scrollY; }, { passive: true });
+        window.addEventListener('mousemove', e => { mouseX = (e.clientX / window.innerWidth - 0.5) * 2; mouseY = (e.clientY / window.innerHeight - 0.5) * 2; }, { passive: true });
+        const particles = Array.from({ length: window.innerWidth < 768 ? 22 : 38 }, () => ({
+          x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight,
+          r: 1.5 + Math.random() * 4.5, vy: -0.15 - Math.random() * 0.25, vx: (Math.random() - 0.5) * 0.18, alpha: 0.08 + Math.random() * 0.22
+        }));
+        function frame() {
+          scrollY += (targetScrollY - scrollY) * 0.06;
+          ctx.clearRect(0, 0, w, h);
+          for (const pt of particles) {
+            pt.y += pt.vy; pt.x += pt.vx + mouseX * 0.08;
+            if (pt.y < -12) pt.y = h + 12; if (pt.x < -12) pt.x = w + 12; if (pt.x > w + 12) pt.x = -12;
+            ctx.beginPath(); ctx.arc(pt.x, (pt.y - scrollY * 0.04) % h, pt.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(125, 211, 252, ${pt.alpha})`; ctx.fill();
+          }
+          requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      })();
+    });
+  </script>
 </body>
 </html>

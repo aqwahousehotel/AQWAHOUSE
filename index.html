@@ -1,128 +1,439 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>أكوا هاوس | فروع المنهل ومطروح والإسماعيلية</title>
-  <meta name="description" content="الموقع الرسمي لفنادق ومرافق أكوا هاوس في المنهل ومطروح والإسماعيلية: الغرف، الأسعار، آراء النزلاء، ولوحة الإدارة." />
-  <link rel="icon" href="images/logo.webp" type="image/webp" />
+  <meta name="referrer" content="no-referrer" />
+  <title>مجمع فنادق أكوا هاوس — دار المياه | البوابة الرئيسية</title>
+  <meta name="description" content="مجمع فنادق أكوا هاوس — دار المياه. فروعنا في المنهل (مدينة نصر)، مطروح، والإسماعيلية. قاعات مناسبات فاخرة وإقامة متميزة." />
+  <link rel="icon" type="image/webp" href="images/logo.webp" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { petrol: '#0A2538', petrolDeep: '#061826', aquaAccent: '#38BDF8', aquaSoft: '#7DD3FC' },
+          fontFamily: { cairo: ['Cairo', 'sans-serif'], amiri: ['Amiri', 'serif'] }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { font-family: 'Cairo', sans-serif; background-color: #061826; color: #F8FAFC; overflow-x: hidden; }
+    .coverflow-stage { perspective: 1200px; transform-style: preserve-3d; }
+    .coverflow-slide {
+      position: absolute; inset: 0; margin: auto; width: 280px; height: 190px;
+      border-radius: 1.25rem; overflow: hidden; border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease, filter 0.65s ease;
+      cursor: pointer;
+    }
+    @media (min-width: 640px) { .coverflow-slide { width: 420px; height: 260px; } }
+    .branch-card { transition: transform 0.25s ease-out, box-shadow 0.3s ease; transform-style: preserve-3d; }
+    .branch-card:hover { transform: translateY(-6px); box-shadow: 0 20px 45px rgba(56, 189, 248, 0.15); }
+    .lang-btn.active { background: #38BDF8; color: #061826; }
+  </style>
 </head>
-<body class="bg-slate-950 text-white min-h-screen">
-  <header class="border-b border-white/10 bg-slate-900/80 backdrop-blur sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
-      <a href="index.html" class="flex items-center gap-3">
-        <img src="images/logo.webp" alt="شعار أكوا هاوس" class="w-10 h-10 rounded-lg object-cover" />
+<body class="min-h-screen relative selection:bg-aquaAccent/30 selection:text-white">
+  <div id="scrollProgressBar" class="fixed top-0 right-0 h-1 bg-gradient-to-l from-aquaAccent via-sky-300 to-cyan-200 z-50 w-0 transition-all duration-75"></div>
+
+  <!-- الخلفية -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <img id="parallax-bg-img" src="images/home/bg.jpeg" alt="خلفية مجمع فنادق أكوا هاوس" class="w-full h-full object-cover opacity-80" />
+    <div class="absolute inset-0 bg-gradient-to-b from-petrolDeep/60 via-petrol/50 to-petrolDeep/85"></div>
+    <canvas id="bokeh-canvas" class="absolute inset-0 w-full h-full"></canvas>
+    <div class="absolute -top-40 right-1/4 w-[500px] h-[500px] bg-aquaAccent/15 rounded-full blur-[120px]"></div>
+    <div class="absolute bottom-0 left-1/4 w-[450px] h-[450px] bg-sky-500/15 rounded-full blur-[130px]"></div>
+  </div>
+
+  <!-- موسيقى الخلفية -->
+  <audio id="bgMusic" src="audio/bg-music.mp3" loop preload="auto"></audio>
+
+  <!-- الهيدر -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-petrolDeep/80 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <img src="images/logo.webp" alt="شعار أكوا هاوس" class="w-9 h-9 object-contain rounded-xl border border-aquaAccent/35 bg-white/5 p-0.5" />
         <div>
-          <p class="font-bold text-base" data-i18n="brandName">أكوا هاوس</p>
-          <p class="text-xs text-slate-400" data-i18n="brandSub">دار المياه — فروع الضيافة</p>
+          <span class="block font-extrabold text-white text-sm sm:text-base leading-tight" data-i18n="brand_title">أكوا هاوس</span>
+          <span class="block text-[10px] text-aquaSoft font-semibold leading-tight" data-i18n="brand_sub">دار المياه</span>
         </div>
-      </a>
-      <nav class="flex items-center gap-2 sm:gap-4 text-sm">
-        <a href="al-manhal.html" class="hover:text-cyan-300">المنهل</a>
-        <a href="matrouh.html" class="hover:text-cyan-300">مطروح</a>
-        <a href="ismailia.html" class="hover:text-cyan-300">الإسماعيلية</a>
-        <button id="langToggle" type="button" class="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-xs font-semibold">EN</button>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-5 text-sm font-semibold text-slate-300">
+        <a href="#branches" class="hover:text-aquaSoft transition" data-i18n="nav_branches">الفروع</a>
+        <a href="#halls" class="hover:text-aquaSoft transition" data-i18n="nav_halls">القاعات والمناسبات</a>
+        <a href="#reviews" class="hover:text-aquaSoft transition" data-i18n="nav_reviews">آراء النزلاء</a>
       </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="musicBtn" type="button" onclick="toggleMusic()" aria-label="تشغيل/إيقاف الموسيقى" class="bg-white/5 hover:bg-white/15 border border-white/15 text-aquaSoft p-2 rounded-full transition cursor-pointer">
+          <i id="musicIcon" data-lucide="volume-x" class="w-4 h-4"></i>
+        </button>
+        <div class="flex items-center bg-white/5 border border-white/15 rounded-full p-0.5 text-[11px] font-bold">
+          <button type="button" onclick="setLang('ar')" data-lang="ar" class="lang-btn active px-2 py-1 rounded-full transition cursor-pointer">AR</button>
+          <button type="button" onclick="setLang('en')" data-lang="en" class="lang-btn px-2 py-1 rounded-full text-slate-300 hover:text-white transition cursor-pointer">EN</button>
+          <button type="button" onclick="setLang('fr')" data-lang="fr" class="lang-btn px-2 py-1 rounded-full text-slate-300 hover:text-white transition cursor-pointer">FR</button>
+        </div>
+        <button type="button" onclick="openAdminModal()" class="inline-flex items-center gap-1.5 bg-aquaAccent/15 hover:bg-aquaAccent/25 text-aquaSoft border border-aquaAccent/30 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          <span data-i18n="btn_admin">الأدمن</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 py-10 space-y-10">
-    <section class="text-center space-y-3">
-      <h1 class="text-3xl sm:text-4xl font-extrabold" data-i18n="heroTitle">أهلاً بك في أكوا هاوس</h1>
-      <p class="text-slate-300 max-w-2xl mx-auto" data-i18n="heroDesc">
-        إقامة مريحة، حمامات سباحة، وخدمات متكاملة في فروع المنهل ومطروح والإسماعيلية مع إدارة مباشرة للحجوزات والتقييمات.
-      </p>
-    </section>
+  <!-- القسم الرئيسي والسلايدر -->
+  <section class="pt-10 pb-14 px-4 sm:px-6 text-center max-w-6xl mx-auto">
+    <div class="inline-flex items-center gap-2 bg-aquaAccent/15 text-aquaSoft border border-aquaAccent/30 px-4 py-1.5 rounded-full text-xs font-bold mb-4">
+      <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+      <span data-i18n="hero_badge">مجمع فنادق دار المياه</span>
+    </div>
+    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-3" data-i18n="hero_title">مجمع فنادق أكوا هاوس</h1>
+    <p class="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed mb-8" data-i18n="hero_desc">وجهتك الأولى للإقامة الفندقية المريحة والخصوصية التامة في فروعنا الثلاثة: المنهل (مدينة نصر)، مطروح، والإسماعيلية، بالإضافة إلى قاعات المناسبات الفاخرة.</p>
 
-    <section class="grid md:grid-cols-3 gap-6">
-      <a href="al-manhal.html" class="group rounded-2xl overflow-hidden bg-slate-900 border border-white/10 hover:border-cyan-400/60 transition">
-        <img src="images/al-manhal/cover.jpeg" alt="فرع المنهل" class="w-full h-48 object-cover group-hover:scale-105 transition" />
-        <div class="p-5 space-y-2">
-          <h2 class="text-xl font-bold">فرع المنهل</h2>
-          <p class="text-sm text-slate-400">الغرف، القاعات، والأسعار التفصيلية لفرع المنهل.</p>
-        </div>
-      </a>
-
-      <a href="matrouh.html" class="group rounded-2xl overflow-hidden bg-slate-900 border border-white/10 hover:border-cyan-400/60 transition">
-        <img src="images/matrouh/cover.jpeg" alt="فرع مطروح" class="w-full h-48 object-cover group-hover:scale-105 transition" />
-        <div class="p-5 space-y-2">
-          <h2 class="text-xl font-bold">فرع مطروح</h2>
-          <p class="text-sm text-slate-400">إطلالات ساحلية، شاليهات، وخدمات موسمية متكاملة.</p>
-        </div>
-      </a>
-
-      <a href="ismailia.html" class="group rounded-2xl overflow-hidden bg-slate-900 border border-white/10 hover:border-cyan-400/60 transition">
-        <img src="images/ismailia/branch-ismailia.jpeg" alt="فرع الإسماعيلية" class="w-full h-48 object-cover group-hover:scale-105 transition" />
-        <div class="p-5 space-y-2">
-          <h2 class="text-xl font-bold">فرع الإسماعيلية</h2>
-          <p class="text-sm text-slate-400">حمام سباحة، مساحات خضراء، ووحدات سكنية مجهزة.</p>
-        </div>
-      </a>
-    </section>
-
-    <section class="rounded-2xl bg-slate-900/90 border border-white/10 p-6 space-y-4">
-      <div class="flex items-center justify-between flex-wrap gap-2">
-        <h2 class="text-xl font-bold" data-i18n="adminTitle">لوحة الإدارة السريعة</h2>
-        <span class="text-xs text-slate-400" data-i18n="adminHint">حفظ محلي عبر المتصفح</span>
+    <div id="homeCoverflowWrap" class="relative h-[220px] sm:h-[290px] w-full max-w-4xl mx-auto mb-4">
+      <div id="homeCoverflow" class="coverflow-stage relative w-full h-full">
+        <div class="coverflow-slide"><img src="images/home/cover-1.jpeg" alt="أكوا هاوس 1" class="w-full h-full object-cover" /></div>
+        <div class="coverflow-slide"><img src="images/home/cover-2.jpeg" alt="أكوا هاوس 2" class="w-full h-full object-cover" /></div>
+        <div class="coverflow-slide"><img src="images/home/cover-3.jpeg" alt="أكوا هاوس 3" class="w-full h-full object-cover" /></div>
+        <div class="coverflow-slide"><img src="images/home/cover-4.jpeg" alt="أكوا هاوس 4" class="w-full h-full object-cover" /></div>
+        <div class="coverflow-slide"><img src="images/home/cover-5.jpeg" alt="أكوا هاوس 5" class="w-full h-full object-cover" /></div>
+        <div class="coverflow-slide"><img src="images/home/cover-6.jpeg" alt="أكوا هاوس 6" class="w-full h-full object-cover" /></div>
       </div>
-      <div class="flex flex-wrap gap-3">
-        <input id="noteInput" type="text" placeholder="أضف تنبيهاً أو ملاحظة تشغيلية..." class="flex-1 min-w-[220px] rounded-xl bg-slate-950 border border-white/15 px-4 py-2.5 text-sm" />
-        <button id="saveNote" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-sm font-semibold">حفظ</button>
+      <button type="button" onclick="moveHomeCF(-1)" aria-label="السابق" class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-40 bg-petrolDeep/80 hover:bg-aquaAccent text-white hover:text-petrolDeep p-2.5 rounded-full border border-white/15 transition cursor-pointer"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+      <button type="button" onclick="moveHomeCF(1)" aria-label="التالي" class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-40 bg-petrolDeep/80 hover:bg-aquaAccent text-white hover:text-petrolDeep p-2.5 rounded-full border border-white/15 transition cursor-pointer"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+    </div>
+    <div id="homeCFDots" class="flex items-center justify-center gap-2 mb-6"></div>
+  </section>
+
+  <!-- قسم الفروع -->
+  <section id="branches" class="py-12 px-4 sm:px-6 max-w-7xl mx-auto">
+    <div class="text-center mb-10">
+      <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2" data-i18n="branches_title">اختر الفرع المناسب لك</h2>
+      <p class="text-slate-400 text-sm" data-i18n="branches_sub">استعرض تفاصيل الغرف والشاليهات والأسعار والسياسات لكل فرع</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- فرع المنهل -->
+      <a href="al-manhal.html" class="branch-card bg-white/5 border border-white/10 rounded-3xl overflow-hidden backdrop-blur-sm flex flex-col">
+        <div class="h-56 overflow-hidden bg-petrolDeep">
+          <img src="images/home/branch-manhal.jpeg" alt="فرع المنهل - مدينة نصر" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+          <div>
+            <span class="inline-block bg-aquaAccent/15 text-aquaSoft text-xs font-bold px-3 py-1 rounded-full border border-aquaAccent/30 mb-2" data-i18n="manhal_badge">القاهرة — مدينة نصر</span>
+            <h3 class="text-xl font-bold text-white mb-2" data-i18n="manhal_title">فرع المنهل</h3>
+            <p class="text-slate-300 text-sm leading-relaxed" data-i18n="manhal_desc">غرف دابل وتريبل، سويت عادي وسويت VIP بحمامين، وغرفة مخصصة لتجهيز العروسة.</p>
+          </div>
+          <span class="inline-flex items-center gap-2 text-aquaSoft font-bold text-sm">
+            <span data-i18n="explore_branch">استعراض الفرع</span>
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          </span>
+        </div>
+      </a>
+
+      <!-- فرع مطروح -->
+      <a href="matrouh.html" class="branch-card bg-white/5 border border-white/10 rounded-3xl overflow-hidden backdrop-blur-sm flex flex-col">
+        <div class="h-56 overflow-hidden bg-petrolDeep">
+          <img src="images/home/branch-matrouh.jpeg" alt="فرع مطروح" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+          <div>
+            <span class="inline-block bg-sky-500/15 text-sky-300 text-xs font-bold px-3 py-1 rounded-full border border-sky-400/30 mb-2" data-i18n="matrouh_badge">مرسى مطروح</span>
+            <h3 class="text-xl font-bold text-white mb-2" data-i18n="matrouh_title">فرع مطروح</h3>
+            <p class="text-slate-300 text-sm leading-relaxed" data-i18n="matrouh_desc">شاليهات غرفة واحدة وغرفتين مع شاطئ خاص، حمام سباحة، وصالة ألعاب ترفيهية.</p>
+          </div>
+          <span class="inline-flex items-center gap-2 text-aquaSoft font-bold text-sm">
+            <span data-i18n="explore_branch">استعراض الفرع</span>
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          </span>
+        </div>
+      </a>
+
+      <!-- فرع الإسماعيلية -->
+      <a href="ismailia.html" class="branch-card bg-white/5 border border-white/10 rounded-3xl overflow-hidden backdrop-blur-sm flex flex-col">
+        <div class="h-56 overflow-hidden bg-petrolDeep">
+          <img src="images/home/branch-ismailia.jpeg" alt="فرع الإسماعيلية" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+          <div>
+            <span class="inline-block bg-cyan-500/15 text-cyan-300 text-xs font-bold px-3 py-1 rounded-full border border-cyan-400/30 mb-2" data-i18n="ism_badge">الإسماعيلية</span>
+            <h3 class="text-xl font-bold text-white mb-2" data-i18n="ism_title">فرع الإسماعيلية</h3>
+            <p class="text-slate-300 text-sm leading-relaxed" data-i18n="ism_desc">شاليهات غرفة واحدة وشقق غرفتين مكيفة ومفروشة بالكامل مع حمام سباحة. شامل 12% ضريبة.</p>
+          </div>
+          <span class="inline-flex items-center gap-2 text-aquaSoft font-bold text-sm">
+            <span data-i18n="explore_branch">استعراض الفرع</span>
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          </span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- قسم القاعات والمناسبات -->
+  <section id="halls" class="py-12 px-4 sm:px-6 max-w-6xl mx-auto">
+    <div class="bg-white/5 border border-white/10 rounded-3xl p-5 sm:p-8 backdrop-blur-sm shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div class="lg:col-span-6">
+        <div class="rounded-2xl overflow-hidden border border-white/10 h-64 sm:h-80 bg-petrolDeep">
+          <img src="images/home/halls.jpeg" alt="قاعات المناسبات والأفراح - أكوا هاوس" class="w-full h-full object-cover" />
+        </div>
       </div>
-      <ul id="notesList" class="space-y-2 text-sm text-slate-300"></ul>
-    </section>
-  </main>
+      <div class="lg:col-span-6 space-y-4">
+        <span class="inline-block bg-amber-500/15 text-amber-300 text-xs font-bold px-3 py-1 rounded-full border border-amber-400/30" data-i18n="halls_badge">قاعات المناسبات والأفراح</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white" data-i18n="halls_title">احتفل بأجمل لحظاتك في قاعات أكوا هاوس</h2>
+        <p class="text-slate-300 text-sm leading-relaxed" data-i18n="halls_desc">قاعات مجهزة بالكامل لحفلات الزفاف والخطوبة والمناسبات الخاصة والاجتماعات مع أحدث أنظمة الإضاءة والصوت والضيافة.</p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="tel:01020984368" class="inline-flex items-center gap-2 bg-aquaAccent hover:bg-sky-300 text-petrolDeep font-bold px-6 py-3 rounded-full transition">
+            <i data-lucide="phone-call" class="w-4 h-4"></i>
+            <span data-i18n="halls_cta">استفسر عن القاعات: 01020984368</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- آراء النزلاء -->
+  <section id="reviews" class="py-12 px-4 sm:px-6 max-w-5xl mx-auto">
+    <div class="bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-8 backdrop-blur-sm shadow-xl">
+      <div class="text-center mb-6">
+        <div class="inline-flex items-center gap-2 bg-aquaAccent/15 text-aquaSoft border border-aquaAccent/30 px-4 py-1 rounded-full text-xs font-bold mb-3">
+          <i data-lucide="message-square-heart" class="w-4 h-4"></i>
+          <span data-i18n="reviews_badge">آراء النزلاء</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2" data-i18n="reviews_title">آراء ضيوفنا في جميع الفروع</h2>
+      </div>
+      <div id="homeReviewsList" class="space-y-3">
+        <p id="homeNoReviewsHint" class="text-slate-400 text-sm text-center" data-i18n="rev_empty">لا توجد تقييمات مضافة بعد. يمكنك إضافة تقييمك من داخل صفحة أي فرع.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-white/10 py-6 text-center text-slate-400 text-xs mt-8" data-i18n="footer_text">© 2026 مجمع فنادق أكوا هاوس — دار المياه. جميع الحقوق محفوظة.</footer>
+
+  <!-- نافذة دخول الأدمن -->
+  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm items-center justify-center p-4">
+    <div class="bg-petrolDeep border border-white/15 rounded-3xl p-6 sm:p-8 w-full max-w-2xl relative shadow-2xl max-h-[90vh] overflow-y-auto">
+      <button type="button" onclick="closeAdminModal()" class="absolute top-4 left-4 bg-white/10 hover:bg-white/20 text-white p-2 rounded-full cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <div id="adminLoginBox" class="space-y-4 text-center">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-aquaAccent/15 border border-aquaAccent/30 flex items-center justify-center text-aquaSoft"><i data-lucide="lock" class="w-6 h-6"></i></div>
+        <h3 class="text-xl font-bold text-white" data-i18n="admin_login_title">لوحة تحكم الأدمن</h3>
+        <input id="adminPass" type="password" placeholder="أدخل كلمة المرور" class="w-full max-w-xs mx-auto block bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-white text-center focus:outline-none focus:border-aquaAccent" />
+        <p id="adminErr" class="hidden text-rose-400 text-sm font-semibold"></p>
+        <button type="button" onclick="loginAdmin()" class="bg-aquaAccent hover:bg-sky-300 text-petrolDeep font-bold px-8 py-2.5 rounded-full transition cursor-pointer" data-i18n="btn_login">دخول</button>
+      </div>
+      <div id="adminPanel" class="hidden space-y-4">
+        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+          <h3 class="text-lg font-bold text-white" data-i18n="admin_reviews_title">إدارة آراء النزلاء</h3>
+          <button type="button" onclick="clearAllReviews()" class="text-xs bg-rose-500/20 hover:bg-rose-500/35 text-rose-300 border border-rose-400/30 px-3 py-1.5 rounded-full cursor-pointer" data-i18n="btn_clear_all">مسح الكل</button>
+        </div>
+        <div id="adminReviewsList" class="space-y-2.5"></div>
+      </div>
+    </div>
+  </div>
 
   <script>
-    const i18n = {
+    const I18N = {
       ar: {
-        brandName: "أكوا هاوس",
-        brandSub: "دار المياه — فروع الضيافة",
-        heroTitle: "أهلاً بك في أكوا هاوس",
-        heroDesc: "إقامة مريحة، حمامات سباحة، وخدمات متكاملة في فروع المنهل ومطروح والإسماعيلية مع إدارة مباشرة للحجوزات والتقييمات.",
-        adminTitle: "لوحة الإدارة السريعة",
-        adminHint: "حفظ محلي عبر المتصفح",
-        toggle: "EN"
+        brand_title: 'أكوا هاوس', brand_sub: 'دار المياه',
+        nav_branches: 'الفروع', nav_halls: 'القاعات والمناسبات', nav_reviews: 'آراء النزلاء', btn_admin: 'الأدمن',
+        hero_badge: 'مجمع فنادق دار المياه', hero_title: 'مجمع فنادق أكوا هاوس',
+        hero_desc: 'وجهتك الأولى للإقامة الفندقية المريحة والخصوصية التامة في فروعنا الثلاثة: المنهل (مدينة نصر)، مطروح، والإسماعيلية، بالإضافة إلى قاعات المناسبات الفاخرة.',
+        branches_title: 'اختر الفرع المناسب لك', branches_sub: 'استعرض تفاصيل الغرف والشاليهات والأسعار والسياسات لكل فرع',
+        manhal_badge: 'القاهرة — مدينة نصر', manhal_title: 'فرع المنهل', manhal_desc: 'غرف دابل وتريبل، سويت عادي وسويت VIP بحمامين، وغرفة مخصصة لتجهيز العروسة.',
+        matrouh_badge: 'مرسى مطروح', matrouh_title: 'فرع مطروح', matrouh_desc: 'شاليهات غرفة واحدة وغرفتين مع شاطئ خاص، حمام سباحة، وصالة ألعاب ترفيهية.',
+        ism_badge: 'الإسماعيلية', ism_title: 'فرع الإسماعيلية', ism_desc: 'شاليهات غرفة واحدة وشقق غرفتين مكيفة ومفروشة بالكامل مع حمام سباحة. شامل 12% ضريبة.',
+        explore_branch: 'استعراض الفرع',
+        halls_badge: 'قاعات المناسبات والأفراح', halls_title: 'احتفل بأجمل لحظاتك في قاعات أكوا هاوس',
+        halls_desc: 'قاعات مجهزة بالكامل لحفلات الزفاف والخطوبة والمناسبات الخاصة والاجتماعات مع أحدث أنظمة الإضاءة والصوت والضيافة.',
+        halls_cta: 'استفسر عن القاعات: 01020984368',
+        reviews_badge: 'آراء النزلاء', reviews_title: 'آراء ضيوفنا في جميع الفروع',
+        rev_empty: 'لا توجد تقييمات مضافة بعد. يمكنك إضافة تقييمك من داخل صفحة أي فرع.',
+        admin_login_title: 'لوحة تحكم الأدمن', btn_login: 'دخول', admin_reviews_title: 'إدارة آراء النزلاء', btn_clear_all: 'مسح الكل',
+        footer_text: '© 2026 مجمع فنادق أكوا هاوس — دار المياه. جميع الحقوق محفوظة.'
       },
       en: {
-        brandName: "Aqua House",
-        brandSub: "Dar Al-Miah — Hospitality Branches",
-        heroTitle: "Welcome to Aqua House",
-        heroDesc: "Comfortable stays, pools, and full facilities across Al-Manhal, Matrouh, and Ismailia branches.",
-        adminTitle: "Quick Admin Panel",
-        adminHint: "Saved locally in browser",
-        toggle: "AR"
+        brand_title: 'Aqua House', brand_sub: 'Dar El-Mayah',
+        nav_branches: 'Branches', nav_halls: 'Halls & Events', nav_reviews: 'Reviews', btn_admin: 'Admin',
+        hero_badge: 'Dar El-Mayah Hotel Complex', hero_title: 'Aqua House Hotels Complex',
+        hero_desc: 'Your top destination for comfortable hospitality and complete privacy across our 3 branches: Al-Manhal (Nasr City), Matrouh, and Ismailia, plus luxury event halls.',
+        branches_title: 'Choose Your Branch', branches_sub: 'Explore rooms, chalets, rates, and policies for each branch',
+        manhal_badge: 'Cairo — Nasr City', manhal_title: 'Al-Manhal Branch', manhal_desc: 'Double & triple rooms, standard & VIP suites (2 bathrooms), and bridal prep room.',
+        matrouh_badge: 'Marsa Matrouh', matrouh_title: 'Matrouh Branch', matrouh_desc: '1 & 2-bedroom chalets with private beach, swimming pool, and games hall.',
+        ism_badge: 'Ismailia', ism_title: 'Ismailia Branch', ism_desc: 'Fully AC 1-bedroom chalets & 2-bedroom apartments with swimming pool. 12% tax incl.',
+        explore_branch: 'Explore Branch',
+        halls_badge: 'Events & Wedding Halls', halls_title: 'Celebrate Your Best Moments at Aqua House',
+        halls_desc: 'Fully equipped halls for weddings, engagements, private events, and meetings with modern lighting, sound, and catering.',
+        halls_cta: 'Halls Inquiry: 01020984368',
+        reviews_badge: 'Guest Reviews', reviews_title: 'Guest Feedback Across All Branches',
+        rev_empty: 'No reviews yet. You can add your review from inside any branch page.',
+        admin_login_title: 'Admin Dashboard', btn_login: 'Login', admin_reviews_title: 'Manage Guest Reviews', btn_clear_all: 'Clear All',
+        footer_text: '© 2026 Aqua House Hotels — Dar El-Mayah. All rights reserved.'
+      },
+      fr: {
+        brand_title: 'Aqua House', brand_sub: 'Dar El-Mayah',
+        nav_branches: 'Branches', nav_halls: 'Salles & Événements', nav_reviews: 'Avis', btn_admin: 'Admin',
+        hero_badge: 'Complexe Hôtelier Dar El-Mayah', hero_title: 'Complexe Hôtelier Aqua House',
+        hero_desc: 'Votre destination idéale pour un séjour confortable et intime dans nos 3 branches : Al-Manhal (Nasr City), Matrouh et Ismaïlia, avec salles de réception.',
+        branches_title: 'Choisissez Votre Branche', branches_sub: 'Découvrez les chambres, chalets, tarifs et conditions de chaque branche',
+        manhal_badge: 'Le Caire — Nasr City', manhal_title: 'Branche Al-Manhal', manhal_desc: 'Chambres doubles et triples, suites standard et VIP (2 SDB), et chambre mariée.',
+        matrouh_badge: 'Marsa Matrouh', matrouh_title: 'Branche Matrouh', matrouh_desc: 'Chalets 1 et 2 chambres avec plage privée, piscine et salle de jeux.',
+        ism_badge: 'Ismaïlia', ism_title: 'Branche Ismaïlia', ism_desc: 'Chalets 1 chambre et appartements 2 chambres climatisés avec piscine. Taxe 12% incl.',
+        explore_branch: 'Voir la Branche',
+        halls_badge: 'Salles de Fêtes & Mariages', halls_title: 'Célébrez Vos Plus Beaux Moments à Aqua House',
+        halls_desc: 'Salles équipées pour mariages, fiançailles, événements privés et réunions avec son et lumière modernes.',
+        halls_cta: 'Infos Salles : 01020984368',
+        reviews_badge: 'Avis Clients', reviews_title: 'Avis de Nos Clients',
+        rev_empty: 'Aucun avis pour le moment. Ajoutez votre avis depuis la page d’une branche.',
+        admin_login_title: 'Panneau Admin', btn_login: 'Connexion', admin_reviews_title: 'Gérer les Avis', btn_clear_all: 'Tout effacer',
+        footer_text: '© 2026 Hôtels Aqua House — Dar El-Mayah. Tous droits réservés.'
       }
     };
-    let lang = "ar";
-    document.getElementById("langToggle").addEventListener("click", () => {
-      lang = lang === "ar" ? "en" : "ar";
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        const k = el.getAttribute("data-i18n");
-        if (i18n[lang][k]) el.textContent = i18n[lang][k];
-      });
-      document.getElementById("langToggle").textContent = i18n[lang].toggle;
-    });
+    let currentLang = 'ar';
+    const STORAGE_KEY = 'aqua_house_reviews';
+    const ADMIN_PASS = '01020984368';
 
-    const notesKey = "aqua_admin_notes";
-    const listEl = document.getElementById("notesList");
-    const renderNotes = () => {
-      const items = JSON.parse(localStorage.getItem(notesKey) || "[]");
-      listEl.innerHTML = items.map(t => `<li class="px-3 py-2 rounded-lg bg-slate-950 border border-white/10">${t}</li>`).join("");
+    window.setLang = function(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[lang] && I18N[lang][key]) el.textContent = I18N[lang][key];
+      });
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
     };
-    document.getElementById("saveNote").addEventListener("click", () => {
-      const val = document.getElementById("noteInput").value.trim();
-      if (!val) return;
-      const items = JSON.parse(localStorage.getItem(notesKey) || "[]");
-      items.unshift(val);
-      localStorage.setItem(notesKey, JSON.stringify(items));
-      document.getElementById("noteInput").value = "";
-      renderNotes();
+
+    window.toggleMusic = function() {
+      const audio = document.getElementById('bgMusic'), icon = document.getElementById('musicIcon');
+      if (!audio) return;
+      if (audio.paused) {
+        audio.play().catch(() => {});
+        icon.setAttribute('data-lucide', 'volume-2');
+      } else {
+        audio.pause();
+        icon.setAttribute('data-lucide', 'volume-x');
+      }
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    };
+
+    window.openAdminModal = function() {
+      const m = document.getElementById('adminModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    };
+    window.closeAdminModal = function() {
+      const m = document.getElementById('adminModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    };
+    window.loginAdmin = function() {
+      const pass = document.getElementById('adminPass').value.trim();
+      const err = document.getElementById('adminErr');
+      if (pass === ADMIN_PASS) {
+        err.classList.add('hidden');
+        document.getElementById('adminLoginBox').classList.add('hidden');
+        document.getElementById('adminPanel').classList.remove('hidden');
+        renderAdminReviews();
+      } else {
+        err.textContent = 'كلمة المرور غير صحيحة';
+        err.classList.remove('hidden');
+      }
+    };
+    function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
+    function renderHomeReviews() {
+      const list = document.getElementById('homeReviewsList'), hint = document.getElementById('homeNoReviewsHint');
+      let saved = []; try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (_) {}
+      list.querySelectorAll('.review-card').forEach(c => c.remove());
+      if (!saved.length) { if (hint) hint.classList.remove('hidden'); return; }
+      if (hint) hint.classList.add('hidden');
+      saved.slice(0, 12).forEach(r => {
+        const card = document.createElement('div');
+        card.className = 'review-card bg-petrolDeep/70 border border-white/10 rounded-2xl p-4 space-y-1.5';
+        card.innerHTML = `<div class="flex items-center justify-between gap-2 flex-wrap"><div class="flex items-center gap-2"><span class="font-bold text-white text-sm">${escapeHtml(r.name)}</span><span class="text-[11px] bg-aquaAccent/15 text-aquaSoft px-2 py-0.5 rounded-full">${escapeHtml(r.branch || '')}</span></div><span class="text-amber-400 text-sm">${'★'.repeat(r.rating) + '☆'.repeat(5 - r.rating)}</span></div><p class="text-slate-300 text-sm">${escapeHtml(r.text)}</p>`;
+        list.appendChild(card);
+      });
+    }
+    function renderAdminReviews() {
+      const list = document.getElementById('adminReviewsList');
+      let saved = []; try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (_) {}
+      if (!saved.length) { list.innerHTML = '<p class="text-slate-400 text-sm text-center">لا توجد تقييمات.</p>'; return; }
+      list.innerHTML = saved.map((r, i) => `
+        <div class="bg-white/5 border border-white/10 rounded-xl p-3 flex items-start justify-between gap-3">
+          <div class="text-sm"><span class="font-bold text-white">${escapeHtml(r.name)}</span> <span class="text-xs text-slate-400" dir="ltr">${escapeHtml(r.phone)}</span> <span class="text-xs text-aquaSoft">[${escapeHtml(r.branch || '')}]</span><p class="text-slate-300 mt-1">${escapeHtml(r.text)}</p></div>
+          <button type="button" onclick="deleteReview(${i})" class="text-rose-400 hover:text-rose-300 p-1 cursor-pointer"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+        </div>`).join('');
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+    window.deleteReview = function(idx) {
+      let saved = []; try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (_) {}
+      saved.splice(idx, 1);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+      renderAdminReviews(); renderHomeReviews();
+    };
+    window.clearAllReviews = function() {
+      localStorage.removeItem(STORAGE_KEY);
+      renderAdminReviews(); renderHomeReviews();
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('img').forEach(img => { img.setAttribute('draggable', 'false'); img.setAttribute('decoding', 'async'); });
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+      renderHomeReviews();
+
+      const hSlides = Array.from(document.querySelectorAll('#homeCoverflow .coverflow-slide'));
+      const hDots = document.getElementById('homeCFDots');
+      let hActive = 0, hTimer = null;
+      function renderHomeCF() {
+        const total = hSlides.length, isMobile = window.innerWidth < 640, step = isMobile ? 120 : 210;
+        hSlides.forEach((s, i) => {
+          let diff = i - hActive; if (diff > total / 2) diff -= total; if (diff < -total / 2) diff += total;
+          const abs = Math.abs(diff);
+          if (diff === 0) { s.style.transform = 'translate3d(0,0,60px) scale(1.04) rotateY(0deg)'; s.style.opacity = '1'; s.style.filter = 'brightness(1)'; s.style.zIndex = '30'; }
+          else if (abs === 1) { const dir = diff > 0 ? 1 : -1; s.style.transform = `translate3d(${dir * step}px,8px,-70px) scale(0.84) rotateY(${dir * -28}deg)`; s.style.opacity = '0.78'; s.style.filter = 'brightness(0.72)'; s.style.zIndex = '20'; }
+          else { const dir = diff > 0 ? 1 : -1; s.style.transform = `translate3d(${dir * step * 1.5}px,18px,-170px) scale(0.68) rotateY(${dir * -42}deg)`; s.style.opacity = isMobile ? '0' : '0.4'; s.style.filter = 'brightness(0.5)'; s.style.zIndex = '10'; }
+        });
+        if (hDots) { hDots.innerHTML = ''; hSlides.forEach((_, i) => { const d = document.createElement('button'); d.type = 'button'; d.className = 'h-2 rounded-full transition-all cursor-pointer ' + (i === hActive ? 'w-7 bg-aquaAccent' : 'w-2 bg-white/30'); d.onclick = () => { hActive = i; renderHomeCF(); startHomeCF(); }; hDots.appendChild(d); }); }
+      }
+      window.moveHomeCF = dir => { hActive = (hActive + dir + hSlides.length) % hSlides.length; renderHomeCF(); startHomeCF(); };
+      function startHomeCF() { if (hTimer) clearInterval(hTimer); hTimer = setInterval(() => { hActive = (hActive + 1) % hSlides.length; renderHomeCF(); }, 2500); }
+      if (hSlides.length) { window.addEventListener('resize', renderHomeCF); renderHomeCF(); startHomeCF(); }
+
+      (function initParallaxAndBokeh() {
+        const bgImg = document.getElementById('parallax-bg-img'), progressBar = document.getElementById('scrollProgressBar'), canvas = document.getElementById('bokeh-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let scrollY = 0, targetScrollY = 0, mouseX = 0, mouseY = 0, w = 0, h = 0;
+        const resize = () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; };
+        resize(); window.addEventListener('resize', resize);
+        window.addEventListener('scroll', () => {
+          targetScrollY = window.scrollY;
+          if (progressBar) { const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight); progressBar.style.width = `${(targetScrollY / maxS) * 100}%`; }
+        }, { passive: true });
+        window.addEventListener('mousemove', e => { mouseX = (e.clientX / window.innerWidth - 0.5) * 2; mouseY = (e.clientY / window.innerHeight - 0.5) * 2; }, { passive: true });
+        const particles = Array.from({ length: window.innerWidth < 768 ? 22 : 38 }, () => ({
+          x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight,
+          r: 1.5 + Math.random() * 4.5, vy: -0.15 - Math.random() * 0.25, vx: (Math.random() - 0.5) * 0.18, alpha: 0.08 + Math.random() * 0.22
+        }));
+        function frame() {
+          scrollY += (targetScrollY - scrollY) * 0.06;
+          if (bgImg) bgImg.style.transform = `translate3d(${-mouseX * 14}px, ${-scrollY * 0.06 - mouseY * 10}px, 0) scale(1.08)`;
+          ctx.clearRect(0, 0, w, h);
+          for (const pt of particles) {
+            pt.y += pt.vy; pt.x += pt.vx + mouseX * 0.08;
+            if (pt.y < -12) pt.y = h + 12; if (pt.x < -12) pt.x = w + 12; if (pt.x > w + 12) pt.x = -12;
+            ctx.beginPath(); ctx.arc(pt.x, (pt.y - scrollY * 0.04) % h, pt.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(125, 211, 252, ${pt.alpha})`; ctx.fill();
+          }
+          requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      })();
     });
-    renderNotes();
   </script>
 </body>
 </html>
