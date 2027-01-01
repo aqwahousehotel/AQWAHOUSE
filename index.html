@@ -1,562 +1,128 @@
-﻿<!DOCTYPE html>
-<html lang="ar" dir="rtl" class="scroll-smooth">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="referrer" content="no-referrer" />
-  <title>مجمع فنادق أكوا هاوس — دار المياه | Aqua House Hotels</title>
-  <meta name="description" content="مجمع فنادق أكوا هاوس (دار المياه) — فروع المنهل ومطروح والإسماعيلية، وقاعات المناسبات تحت إدارة شركة أمنيتي جروب." />
-  <link rel="icon" type="image/webp" href="images/logo.webp" />
+  <title>أكوا هاوس | فروع المنهل ومطروح والإسماعيلية</title>
+  <meta name="description" content="الموقع الرسمي لفنادق ومرافق أكوا هاوس في المنهل ومطروح والإسماعيلية: الغرف، الأسعار، آراء النزلاء، ولوحة الإدارة." />
+  <link rel="icon" href="images/logo.webp" type="image/webp" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: { petrol: '#0A2538', petrolDeep: '#061826', aquaAccent: '#38BDF8', aquaSoft: '#7DD3FC' },
-          fontFamily: { cairo: ['Cairo', 'sans-serif'], amiri: ['Amiri', 'serif'] }
-        }
-      }
-    };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <style>
-    body { font-family: 'Cairo', sans-serif; background-color: #061826; color: #F8FAFC; overflow-x: hidden; }
-    .coverflow-stage { perspective: 1200px; transform-style: preserve-3d; }
-    .coverflow-slide {
-      position: absolute; inset: 0; margin: auto; width: 280px; height: 190px;
-      border-radius: 1.25rem; overflow: hidden; border: 1px solid rgba(56, 189, 248, 0.35);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease, filter 0.65s ease;
-      cursor: pointer;
-    }
-    @media (min-width: 640px) { .coverflow-slide { width: 420px; height: 260px; } }
-    .tilt-card { transition: transform 0.2s ease-out, box-shadow 0.3s ease; transform-style: preserve-3d; will-change: transform; }
-    .nav-active { background: rgba(56, 189, 248, 0.18); color: #7DD3FC; border-color: rgba(56, 189, 248, 0.45); }
-    .lang-btn.active { background: #38BDF8; color: #061826; }
-    .fade-in { animation: fadeIn 0.3s ease-out; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-  </style>
 </head>
-<body class="min-h-screen relative selection:bg-aquaAccent/30 selection:text-white">
-
-  <div id="scrollProgressBar" class="fixed top-0 right-0 h-1 bg-gradient-to-l from-aquaAccent via-sky-300 to-cyan-200 z-50 w-0 transition-all duration-75"></div>
-
-  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-    <img id="parallax-bg-img" src="https://placehold.co/1920x1080/0A2538/7DD3FC?text=Aqua+House+Hotels+Background" alt="خلفية مجمع فنادق أكوا هاوس" class="w-full h-full object-cover opacity-80" />
-    <div class="absolute inset-0 bg-gradient-to-b from-petrolDeep/60 via-petrol/50 to-petrolDeep/85"></div>
-    <canvas id="bokeh-canvas" class="absolute inset-0 w-full h-full"></canvas>
-    <div class="absolute -top-40 right-1/4 w-[500px] h-[500px] bg-aquaAccent/15 rounded-full blur-[120px]"></div>
-    <div class="absolute bottom-0 left-1/4 w-[450px] h-[450px] bg-sky-500/15 rounded-full blur-[130px]"></div>
-  </div>
-
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-petrolDeep/85 border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <button type="button" onclick="showSection('home')" class="flex items-center gap-2.5 text-right group cursor-pointer">
-        <div class="w-10 h-10 rounded-xl bg-white/5 border border-aquaAccent/35 flex items-center justify-center overflow-hidden p-0.5 shrink-0">
-          <img src="images/logo.webp" alt="شعار أكوا هاوس" class="w-full h-full object-contain" />
-        </div>
+<body class="bg-slate-950 text-white min-h-screen">
+  <header class="border-b border-white/10 bg-slate-900/80 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="images/logo.webp" alt="شعار أكوا هاوس" class="w-10 h-10 rounded-lg object-cover" />
         <div>
-          <span class="block font-extrabold text-white text-sm sm:text-base leading-tight group-hover:text-aquaSoft transition" data-i18n="brand_title">مجمع فنادق أكوا هاوس</span>
-          <span class="block text-[11px] text-aquaSoft/80 font-semibold">Aqua House Hotels</span>
+          <p class="font-bold text-base" data-i18n="brandName">أكوا هاوس</p>
+          <p class="text-xs text-slate-400" data-i18n="brandSub">دار المياه — فروع الضيافة</p>
         </div>
-      </button>
-
-      <div class="order-2 md:order-3 flex items-center gap-2">
-        <div class="flex items-center bg-white/5 border border-white/15 rounded-full p-0.5 text-[11px] font-bold">
-          <button type="button" onclick="setLang('ar')" data-lang="ar" class="lang-btn active px-2 py-1 rounded-full transition cursor-pointer">AR</button>
-          <button type="button" onclick="setLang('en')" data-lang="en" class="lang-btn px-2 py-1 rounded-full text-slate-300 hover:text-white transition cursor-pointer">EN</button>
-          <button type="button" onclick="setLang('fr')" data-lang="fr" class="lang-btn px-2 py-1 rounded-full text-slate-300 hover:text-white transition cursor-pointer">FR</button>
-        </div>
-        <button id="musicToggle" type="button" onclick="toggleMusic()" class="inline-flex items-center gap-1.5 bg-white/5 hover:bg-aquaAccent/15 text-aquaSoft border border-white/15 hover:border-aquaAccent/40 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer">
-          <i id="musicIcon" data-lucide="volume-x" class="w-4 h-4"></i>
-          <span id="musicLabel" class="hidden sm:inline" data-i18n="music_on">تشغيل الموسيقى</span>
-        </button>
-      </div>
-
-      <nav class="order-3 md:order-2 w-full md:w-auto flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0" aria-label="التنقل الرئيسي">
-        <button type="button" data-nav="home" onclick="showSection('home')" class="nav-btn nav-active shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold border border-transparent text-slate-200 hover:text-white transition cursor-pointer" data-i18n="nav_home">الرئيسية</button>
-        <a href="al-manhal.html" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold text-slate-200 hover:text-aquaSoft hover:bg-white/5 transition" data-i18n="nav_manhal">المنهل</a>
-        <a href="matrouh.html" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold text-slate-200 hover:text-aquaSoft hover:bg-white/5 transition" data-i18n="nav_matrouh">مطروح</a>
-        <a href="ismailia.html" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold text-slate-200 hover:text-aquaSoft hover:bg-white/5 transition" data-i18n="nav_ismailia">الإسماعيلية</a>
-        <button type="button" data-nav="admin" onclick="showSection('admin')" class="nav-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold border border-amber-400/25 text-amber-300 hover:bg-amber-500/10 transition cursor-pointer" data-i18n="nav_admin">الأدمن</button>
+      </a>
+      <nav class="flex items-center gap-2 sm:gap-4 text-sm">
+        <a href="al-manhal.html" class="hover:text-cyan-300">المنهل</a>
+        <a href="matrouh.html" class="hover:text-cyan-300">مطروح</a>
+        <a href="ismailia.html" class="hover:text-cyan-300">الإسماعيلية</a>
+        <button id="langToggle" type="button" class="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-xs font-semibold">EN</button>
       </nav>
     </div>
   </header>
 
-  <main id="homeView" class="fade-in">
-    <section class="pt-10 pb-14 px-4 sm:px-6 text-center max-w-5xl mx-auto">
-      <div class="mb-6">
-        <p class="font-amiri text-amber-300 text-2xl sm:text-4xl font-bold tracking-wide drop-shadow-[0_0_18px_rgba(252,211,77,0.35)]">
-          ﴿ وَجَعَلْنَا مِنَ الْمَاءِ كُلَّ شَيْءٍ حَيٍّ ﴾
-        </p>
-        <div class="flex items-center justify-center gap-3 mt-2">
-          <span class="h-px w-12 sm:w-20 bg-gradient-to-l from-amber-300/80 to-transparent"></span>
-          <i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i>
-          <span class="h-px w-12 sm:w-20 bg-gradient-to-r from-amber-300/80 to-transparent"></span>
-        </div>
-      </div>
-
-      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-2" data-i18n="brand_title">مجمع فنادق أكوا هاوس</h1>
-      <div class="flex items-center justify-center gap-3 mb-5">
-        <span class="h-px w-10 sm:w-16 bg-gradient-to-l from-aquaAccent to-transparent"></span>
-        <span class="text-aquaSoft text-base sm:text-xl font-semibold tracking-wide" data-i18n="brand_sub">دار المياه</span>
-        <span class="h-px w-10 sm:w-16 bg-gradient-to-r from-aquaAccent to-transparent"></span>
-      </div>
-      <p class="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed mb-8">
-        رحلة ضيافة هادئة تجمع بين الراحة والخصوصية في ثلاثة فروع متميزة (<strong class="text-white">المنهل</strong>، <strong class="text-white">مطروح</strong>، <strong class="text-white">الإسماعيلية</strong>) بالإضافة إلى قاعات المناسبات.
+  <main class="max-w-6xl mx-auto px-4 py-10 space-y-10">
+    <section class="text-center space-y-3">
+      <h1 class="text-3xl sm:text-4xl font-extrabold" data-i18n="heroTitle">أهلاً بك في أكوا هاوس</h1>
+      <p class="text-slate-300 max-w-2xl mx-auto" data-i18n="heroDesc">
+        إقامة مريحة، حمامات سباحة، وخدمات متكاملة في فروع المنهل ومطروح والإسماعيلية مع إدارة مباشرة للحجوزات والتقييمات.
       </p>
+    </section>
 
-      <div id="homeCoverflowWrap" class="relative h-[220px] sm:h-[290px] w-full max-w-4xl mx-auto mb-4">
-        <div id="homeCoverflow" class="coverflow-stage relative w-full h-full">
-          <div class="coverflow-slide"><img src="https://placehold.co/800x500/0A2538/7DD3FC?text=Aqua+House+1" alt="أكوا هاوس 1" class="w-full h-full object-cover" /></div>
-          <div class="coverflow-slide"><img src="https://placehold.co/800x500/0C354D/7DD3FC?text=Al-Manhal+Branch" alt="فرع المنهل" class="w-full h-full object-cover" /></div>
-          <div class="coverflow-slide"><img src="https://placehold.co/800x500/082F49/7DD3FC?text=Matrouh+Beach" alt="فرع مطروح" class="w-full h-full object-cover" /></div>
-          <div class="coverflow-slide"><img src="https://placehold.co/800x500/06263A/7DD3FC?text=Ismailia+Pool" alt="فرع الإسماعيلية" class="w-full h-full object-cover" /></div>
-          <div class="coverflow-slide"><img src="https://placehold.co/800x500/0B324A/7DD3FC?text=Events+Halls" alt="القاعات والمناسبات" class="w-full h-full object-cover" /></div>
-          <div class="coverflow-slide"><img src="https://placehold.co/800x500/0A2538/7DD3FC?text=Aqua+House+6" alt="أكوا هاوس 6" class="w-full h-full object-cover" /></div>
+    <section class="grid md:grid-cols-3 gap-6">
+      <a href="al-manhal.html" class="group rounded-2xl overflow-hidden bg-slate-900 border border-white/10 hover:border-cyan-400/60 transition">
+        <img src="images/al-manhal/cover.jpeg" alt="فرع المنهل" class="w-full h-48 object-cover group-hover:scale-105 transition" />
+        <div class="p-5 space-y-2">
+          <h2 class="text-xl font-bold">فرع المنهل</h2>
+          <p class="text-sm text-slate-400">الغرف، القاعات، والأسعار التفصيلية لفرع المنهل.</p>
         </div>
-        <button type="button" onclick="moveHomeCF(-1)" aria-label="السابق" class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-40 bg-petrolDeep/80 hover:bg-aquaAccent text-white hover:text-petrolDeep p-2.5 rounded-full border border-white/15 transition cursor-pointer"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
-        <button type="button" onclick="moveHomeCF(1)" aria-label="التالي" class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-40 bg-petrolDeep/80 hover:bg-aquaAccent text-white hover:text-petrolDeep p-2.5 rounded-full border border-white/15 transition cursor-pointer"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
-      </div>
-      <div id="homeCFDots" class="flex items-center justify-center gap-2 mb-8"></div>
+      </a>
 
-      <a href="#branches" class="inline-flex items-center gap-2 bg-aquaAccent hover:bg-sky-300 text-petrolDeep font-bold px-7 py-3 rounded-full transition shadow-lg">
-        <span data-i18n="explore_branches">استكشف الفروع</span>
-        <i data-lucide="arrow-down" class="w-4 h-4"></i>
+      <a href="matrouh.html" class="group rounded-2xl overflow-hidden bg-slate-900 border border-white/10 hover:border-cyan-400/60 transition">
+        <img src="images/matrouh/cover.jpeg" alt="فرع مطروح" class="w-full h-48 object-cover group-hover:scale-105 transition" />
+        <div class="p-5 space-y-2">
+          <h2 class="text-xl font-bold">فرع مطروح</h2>
+          <p class="text-sm text-slate-400">إطلالات ساحلية، شاليهات، وخدمات موسمية متكاملة.</p>
+        </div>
+      </a>
+
+      <a href="ismailia.html" class="group rounded-2xl overflow-hidden bg-slate-900 border border-white/10 hover:border-cyan-400/60 transition">
+        <img src="images/ismailia/branch-ismailia.jpeg" alt="فرع الإسماعيلية" class="w-full h-48 object-cover group-hover:scale-105 transition" />
+        <div class="p-5 space-y-2">
+          <h2 class="text-xl font-bold">فرع الإسماعيلية</h2>
+          <p class="text-sm text-slate-400">حمام سباحة، مساحات خضراء، ووحدات سكنية مجهزة.</p>
+        </div>
       </a>
     </section>
 
-    <section id="branches" class="py-12 px-4 sm:px-6 max-w-6xl mx-auto">
-      <div class="text-center mb-10">
-        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2" data-i18n="branches_title">فروعنا</h2>
-        <p class="text-slate-400 text-sm" data-i18n="branches_sub">اختر الفرع المناسب لك لاستعراض الغرف والشاليهات والأسعار واللوكيشن</p>
+    <section class="rounded-2xl bg-slate-900/90 border border-white/10 p-6 space-y-4">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <h2 class="text-xl font-bold" data-i18n="adminTitle">لوحة الإدارة السريعة</h2>
+        <span class="text-xs text-slate-400" data-i18n="adminHint">حفظ محلي عبر المتصفح</span>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <article class="tilt-card bg-white/5 border border-white/10 rounded-3xl overflow-hidden shadow-xl flex flex-col">
-          <div class="h-48 overflow-hidden relative bg-petrolDeep">
-            <img src="https://placehold.co/800x500/0A2538/7DD3FC?text=Al-Manhal+Branch" alt="فرع المنهل" class="w-full h-full object-cover" />
-            <span class="absolute top-3 right-3 bg-petrolDeep/85 text-aquaSoft text-xs font-bold px-3 py-1 rounded-full border border-aquaAccent/35">مدينة نصر</span>
-          </div>
-          <div class="p-5 flex-1 flex flex-col gap-3">
-            <h3 class="text-xl font-extrabold text-white">فرع المنهل</h3>
-            <p class="text-slate-300 text-xs leading-relaxed">الحي الثامن — شارع حسن المأمون بجوار مدرسة المنهل. غرف دابل وتريبل وسويت عادي وVIP وغرفة تجهيز العروسة.</p>
-            <div class="bg-petrolDeep/70 border border-white/10 rounded-2xl p-3 space-y-1.5 text-xs">
-              <div class="flex items-center justify-between"><span class="text-slate-400">محمول:</span><a href="tel:01020984368" dir="ltr" class="font-bold text-aquaSoft hover:text-white">01020984368</a></div>
-              <div class="flex items-center justify-between"><span class="text-slate-400">أرضي:</span><a href="tel:0224719447" dir="ltr" class="font-bold text-white hover:text-aquaSoft">0224719447</a></div>
-            </div>
-            <a href="al-manhal.html" class="mt-auto inline-flex items-center justify-center gap-2 bg-aquaAccent hover:bg-sky-300 text-petrolDeep font-bold py-2.5 rounded-xl transition text-sm"><span>عرض تفاصيل الفرع</span><i data-lucide="arrow-left" class="w-4 h-4"></i></a>
-          </div>
-        </article>
-
-        <article class="tilt-card bg-white/5 border border-white/10 rounded-3xl overflow-hidden shadow-xl flex flex-col">
-          <div class="h-48 overflow-hidden relative bg-petrolDeep">
-            <img src="https://placehold.co/800x500/0C354D/7DD3FC?text=Matrouh+Branch" alt="فرع مطروح" class="w-full h-full object-cover" />
-            <span class="absolute top-3 right-3 bg-petrolDeep/85 text-aquaSoft text-xs font-bold px-3 py-1 rounded-full border border-aquaAccent/35">شاطئ خاص</span>
-          </div>
-          <div class="p-5 flex-1 flex flex-col gap-3">
-            <h3 class="text-xl font-extrabold text-white">فرع مطروح</h3>
-            <p class="text-slate-300 text-xs leading-relaxed">شاليهات غرفة واحدة وغرفتين مع شاطئ خاص وحمام سباحة وصالة ألعاب. الأسعار تتحدد حسب الموسم.</p>
-            <div class="bg-petrolDeep/70 border border-white/10 rounded-2xl p-3 space-y-1.5 text-xs">
-              <div class="flex items-center justify-between"><span class="text-slate-400">محمول:</span><a href="tel:01113257546" dir="ltr" class="font-bold text-aquaSoft hover:text-white">01113257546</a></div>
-              <div class="flex items-center justify-between"><span class="text-slate-400">أرضي:</span><a href="tel:0464939166" dir="ltr" class="font-bold text-white hover:text-aquaSoft">0464939166</a></div>
-            </div>
-            <a href="matrouh.html" class="mt-auto inline-flex items-center justify-center gap-2 bg-aquaAccent hover:bg-sky-300 text-petrolDeep font-bold py-2.5 rounded-xl transition text-sm"><span>عرض تفاصيل الفرع</span><i data-lucide="arrow-left" class="w-4 h-4"></i></a>
-          </div>
-        </article>
-
-        <article class="tilt-card bg-white/5 border border-white/10 rounded-3xl overflow-hidden shadow-xl flex flex-col">
-          <div class="h-48 overflow-hidden relative bg-petrolDeep">
-            <img src="https://placehold.co/800x500/082F49/7DD3FC?text=Ismailia+Branch" alt="فرع الإسماعيلية" class="w-full h-full object-cover" />
-            <span class="absolute top-3 right-3 bg-petrolDeep/85 text-aquaSoft text-xs font-bold px-3 py-1 rounded-full border border-aquaAccent/35">شامل 12% ضريبة</span>
-          </div>
-          <div class="p-5 flex-1 flex flex-col gap-3">
-            <h3 class="text-xl font-extrabold text-white">فرع الإسماعيلية</h3>
-            <p class="text-slate-300 text-xs leading-relaxed">شاليهات غرفة واحدة وشقق غرفتين مكيفة بالكامل مع حمام سباحة. الحجز بالحضور للفرع ودفع ديبوزيت.</p>
-            <div class="bg-petrolDeep/70 border border-white/10 rounded-2xl p-3 space-y-1.5 text-xs">
-              <div class="flex items-center justify-between"><span class="text-slate-400">للاستعلام فقط:</span><a href="tel:0643103029" dir="ltr" class="font-bold text-aquaSoft hover:text-white">0643103029</a></div>
-              <p class="text-[11px] text-amber-300/90">لا يوجد حجز هاتفي — الحجز بالفرع</p>
-            </div>
-            <a href="ismailia.html" class="mt-auto inline-flex items-center justify-center gap-2 bg-aquaAccent hover:bg-sky-300 text-petrolDeep font-bold py-2.5 rounded-xl transition text-sm"><span>عرض تفاصيل الفرع</span><i data-lucide="arrow-left" class="w-4 h-4"></i></a>
-          </div>
-        </article>
+      <div class="flex flex-wrap gap-3">
+        <input id="noteInput" type="text" placeholder="أضف تنبيهاً أو ملاحظة تشغيلية..." class="flex-1 min-w-[220px] rounded-xl bg-slate-950 border border-white/15 px-4 py-2.5 text-sm" />
+        <button id="saveNote" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-sm font-semibold">حفظ</button>
       </div>
-    </section>
-
-    <section id="halls" class="py-12 px-4 sm:px-6 max-w-6xl mx-auto">
-      <div class="tilt-card bg-white/5 border border-amber-400/25 rounded-3xl p-6 sm:p-8 backdrop-blur-sm shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        <div class="lg:col-span-5">
-          <div class="rounded-2xl overflow-hidden border border-white/10 h-60 sm:h-72 bg-petrolDeep">
-            <img src="https://placehold.co/800x600/0A2538/FCD34D?text=Events+%26+Wedding+Halls" alt="القاعات والمناسبات" class="w-full h-full object-cover" />
-          </div>
-        </div>
-        <div class="lg:col-span-7 space-y-4">
-          <span class="inline-block bg-amber-500/15 text-amber-300 text-xs font-bold px-3.5 py-1 rounded-full border border-amber-400/30" data-i18n="halls_badge">مناسبات لا تُنسى</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white" data-i18n="halls_title">القاعات والمناسبات</h2>
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-            قاعات مجهزة لاستضافة الأفراح، الخطوبات، المؤتمرات، والحفلات الخاصة بتجهيزات صوتية وإضاءة حديثة وخدمة ضيافة متكاملة.
-          </p>
-          <div class="bg-petrolDeep/75 border border-amber-400/25 rounded-2xl p-4 space-y-3">
-            <p class="text-sm text-amber-200 font-semibold flex items-center gap-2">
-              <i data-lucide="building-2" class="w-4 h-4 text-amber-300 shrink-0"></i>
-              <span>القاعات تحت إدارة <strong class="text-white">شركة أمنيتي جروب</strong></span>
-            </p>
-            <div class="flex flex-wrap gap-3">
-              <a href="tel:01101676755" dir="ltr" class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-petrolDeep font-extrabold px-5 py-2.5 rounded-full text-sm transition"><i data-lucide="phone-call" class="w-4 h-4"></i><span>01101676755</span></a>
-              <a href="tel:01276252451" dir="ltr" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-amber-300/35 font-extrabold px-5 py-2.5 rounded-full text-sm transition"><i data-lucide="phone-call" class="w-4 h-4 text-amber-300"></i><span>01276252451</span></a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="reviews" class="py-12 px-4 sm:px-6 max-w-4xl mx-auto">
-      <div class="bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-8 backdrop-blur-sm shadow-xl">
-        <div class="text-center mb-6">
-          <div class="inline-flex items-center gap-2 bg-aquaAccent/15 text-aquaSoft border border-aquaAccent/30 px-4 py-1 rounded-full text-xs font-bold mb-3">
-            <i data-lucide="message-square-heart" class="w-4 h-4"></i><span data-i18n="reviews_badge">آراء النزلاء</span>
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2" data-i18n="reviews_title">ماذا يقول نزلاؤنا؟</h2>
-          <p class="text-slate-400 text-sm">لإضافة تقييمك، يرجى كتابة الاسم ورقم الموبايل أولاً ثم اختيار الفرع وكتابة رأيك.</p>
-          <p id="avgRatingBadge" class="inline-block mt-3 text-xs font-bold text-amber-300 bg-amber-500/10 border border-amber-400/25 px-3.5 py-1 rounded-full">متوسط التقييم: 5.0 ★</p>
-        </div>
-
-        <form id="reviewForm" class="space-y-4 mb-8">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div><label for="revName" class="block text-sm text-slate-300 mb-1.5">الاسم بالكامل <span class="text-rose-400">*</span></label><input id="revName" type="text" required placeholder="مثال: أحمد محمد" class="w-full bg-petrolDeep border border-white/15 rounded-xl px-4 py-3 text-white text-sm placeholder:text-slate-500 focus:outline-none focus:border-aquaAccent" /></div>
-            <div><label for="revPhone" class="block text-sm text-slate-300 mb-1.5">رقم الموبايل <span class="text-rose-400">*</span></label><input id="revPhone" type="tel" required dir="ltr" placeholder="01XXXXXXXXX" pattern="[0-9+\s\-]{10,15}" class="w-full bg-petrolDeep border border-white/15 rounded-xl px-4 py-3 text-white text-sm text-right placeholder:text-slate-500 focus:outline-none focus:border-aquaAccent" /></div>
-            <div>
-              <label for="revBranch" class="block text-sm text-slate-300 mb-1.5">الفرع</label>
-              <select id="revBranch" class="w-full bg-petrolDeep border border-white/15 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-aquaAccent">
-                <option value="فرع المنهل">فرع المنهل</option>
-                <option value="فرع مطروح">فرع مطروح</option>
-                <option value="فرع الإسماعيلية">فرع الإسماعيلية</option>
-                <option value="القاعات والمناسبات">القاعات والمناسبات</option>
-              </select>
-            </div>
-          </div>
-          <div>
-            <label class="block text-sm text-slate-300 mb-1.5">التقييم</label>
-            <div id="starPicker" class="flex items-center gap-1.5">
-              <button type="button" data-star="1" class="star-btn text-amber-400 hover:scale-110 transition cursor-pointer"><i data-lucide="star" class="w-6 h-6 fill-amber-400"></i></button>
-              <button type="button" data-star="2" class="star-btn text-amber-400 hover:scale-110 transition cursor-pointer"><i data-lucide="star" class="w-6 h-6 fill-amber-400"></i></button>
-              <button type="button" data-star="3" class="star-btn text-amber-400 hover:scale-110 transition cursor-pointer"><i data-lucide="star" class="w-6 h-6 fill-amber-400"></i></button>
-              <button type="button" data-star="4" class="star-btn text-amber-400 hover:scale-110 transition cursor-pointer"><i data-lucide="star" class="w-6 h-6 fill-amber-400"></i></button>
-              <button type="button" data-star="5" class="star-btn text-amber-400 hover:scale-110 transition cursor-pointer"><i data-lucide="star" class="w-6 h-6 fill-amber-400"></i></button>
-            </div>
-          </div>
-          <div><label for="revText" class="block text-sm text-slate-300 mb-1.5">رأيك في الإقامة <span class="text-rose-400">*</span></label><textarea id="revText" rows="3" required placeholder="اكتب رأيك وتجربتك في أكوا هاوس..." class="w-full bg-petrolDeep border border-white/15 rounded-xl px-4 py-3 text-white text-sm placeholder:text-slate-500 focus:outline-none focus:border-aquaAccent resize-none"></textarea></div>
-          <p id="revMsg" class="hidden text-sm font-semibold rounded-xl px-4 py-2.5 text-center"></p>
-          <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-aquaAccent hover:bg-sky-300 text-petrolDeep font-bold px-8 py-3 rounded-full transition shadow-lg cursor-pointer"><i data-lucide="send" class="w-4 h-4"></i><span>إرسال الرأي</span></button>
-        </form>
-        <div id="reviewsList" class="space-y-3 border-t border-white/10 pt-6"></div>
-      </div>
+      <ul id="notesList" class="space-y-2 text-sm text-slate-300"></ul>
     </section>
   </main>
 
-  <section id="adminView" class="hidden fade-in py-12 px-4 sm:px-6 max-w-4xl mx-auto">
-    <div id="adminLockScreen" class="bg-white/5 border border-amber-400/25 rounded-3xl p-6 sm:p-8 backdrop-blur-sm shadow-xl max-w-md mx-auto text-center space-y-5">
-      <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-center text-amber-300">
-        <i data-lucide="lock" class="w-7 h-7"></i>
-      </div>
-      <div>
-        <h2 class="text-xl sm:text-2xl font-bold text-white mb-1">دخول الأدمن</h2>
-        <p class="text-slate-400 text-xs sm:text-sm">أدخل كلمة المرور لفتح لوحة إدارة الآراء</p>
-      </div>
-      <form id="adminLoginForm" class="space-y-4">
-        <input id="adminPasswordInput" type="password" dir="ltr" required placeholder="أدخل كلمة المرور" class="w-full bg-petrolDeep border border-white/15 rounded-xl px-4 py-3 text-white text-sm text-center placeholder:text-slate-500 focus:outline-none focus:border-amber-400" />
-        <p id="adminLoginError" class="hidden text-xs font-semibold text-rose-300 bg-rose-500/15 border border-rose-400/30 rounded-xl px-3 py-2"></p>
-        <div class="flex items-center justify-center gap-2">
-          <button type="submit" class="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-petrolDeep font-extrabold px-6 py-2.5 rounded-full text-sm transition cursor-pointer">
-            <i data-lucide="log-in" class="w-4 h-4"></i>
-            <span>دخول</span>
-          </button>
-          <button type="button" onclick="showSection('home')" class="text-xs font-bold text-aquaSoft hover:text-white border border-white/15 px-5 py-2.5 rounded-full cursor-pointer">إلغاء</button>
-        </div>
-      </form>
-    </div>
-
-    <div id="adminPanelContent" class="hidden bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-8 backdrop-blur-sm shadow-xl">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <div class="flex items-center gap-3"><i data-lucide="shield-check" class="w-6 h-6 text-amber-300"></i><h2 class="text-xl sm:text-2xl font-bold text-white">لوحة تحكم الأدمن — إدارة الآراء</h2></div>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="logoutAdmin()" class="text-xs font-bold text-rose-300 hover:text-white border border-rose-400/30 bg-rose-500/10 px-4 py-1.5 rounded-full cursor-pointer">تسجيل خروج</button>
-          <button type="button" onclick="showSection('home')" class="text-xs font-bold text-aquaSoft hover:text-white border border-white/15 px-4 py-1.5 rounded-full cursor-pointer">العودة للرئيسية</button>
-        </div>
-      </div>
-      <div id="adminReviewsList" class="space-y-3"></div>
-    </div>
-  </section>
-
-  <footer class="border-t border-white/10 py-6 text-center text-slate-400 text-xs mt-8">
-    © 2026 مجمع فنادق أكوا هاوس — دار المياه. جميع الحقوق محفوظة.
-  </footer>
-
-  <audio id="bgMusic" src="audio/bg-music.mp3" loop preload="none"></audio>
-
   <script>
-    const I18N = {
+    const i18n = {
       ar: {
-        brand_title: 'مجمع فنادق أكوا هاوس', brand_sub: 'دار المياه',
-        music_on: 'تشغيل الموسيقى', nav_home: 'الرئيسية', nav_manhal: 'المنهل',
-        nav_matrouh: 'مطروح', nav_ismailia: 'الإسماعيلية', nav_admin: 'الأدمن',
-        explore_branches: 'استكشف الفروع', branches_title: 'فروعنا',
-        branches_sub: 'اختر الفرع المناسب لك لاستعراض الغرف والشاليهات والأسعار واللوكيشن',
-        halls_badge: 'مناسبات لا تُنسى', halls_title: 'القاعات والمناسبات',
-        reviews_badge: 'آراء النزلاء', reviews_title: 'ماذا يقول نزلاؤنا؟'
+        brandName: "أكوا هاوس",
+        brandSub: "دار المياه — فروع الضيافة",
+        heroTitle: "أهلاً بك في أكوا هاوس",
+        heroDesc: "إقامة مريحة، حمامات سباحة، وخدمات متكاملة في فروع المنهل ومطروح والإسماعيلية مع إدارة مباشرة للحجوزات والتقييمات.",
+        adminTitle: "لوحة الإدارة السريعة",
+        adminHint: "حفظ محلي عبر المتصفح",
+        toggle: "EN"
       },
       en: {
-        brand_title: 'Aqua House Hotels', brand_sub: 'Dar El-Mayah',
-        music_on: 'Play Music', nav_home: 'Home', nav_manhal: 'Al-Manhal',
-        nav_matrouh: 'Matrouh', nav_ismailia: 'Ismailia', nav_admin: 'Admin',
-        explore_branches: 'Explore Branches', branches_title: 'Our Branches',
-        branches_sub: 'Choose your branch to view rooms, chalets, prices and location',
-        halls_badge: 'Unforgettable Events', halls_title: 'Events & Wedding Halls',
-        reviews_badge: 'Guest Reviews', reviews_title: 'What Our Guests Say'
-      },
-      fr: {
-        brand_title: 'Hôtels Aqua House', brand_sub: 'Dar El-Mayah',
-        music_on: 'Musique', nav_home: 'Accueil', nav_manhal: 'Al-Manhal',
-        nav_matrouh: 'Matrouh', nav_ismailia: 'Ismaïlia', nav_admin: 'Admin',
-        explore_branches: 'Découvrir nos Branches', branches_title: 'Nos Branches',
-        branches_sub: 'Choisissez une branche pour voir les chambres, chalets, tarifs et localisation',
-        halls_badge: 'Événements Inoubliables', halls_title: 'Salles & Événements',
-        reviews_badge: 'Avis Clients', reviews_title: 'Ce Que Disent Nos Clients'
+        brandName: "Aqua House",
+        brandSub: "Dar Al-Miah — Hospitality Branches",
+        heroTitle: "Welcome to Aqua House",
+        heroDesc: "Comfortable stays, pools, and full facilities across Al-Manhal, Matrouh, and Ismailia branches.",
+        adminTitle: "Quick Admin Panel",
+        adminHint: "Saved locally in browser",
+        toggle: "AR"
       }
     };
-
-    const ADMIN_PASS = '01020984368';
-    let isAdminUnlocked = false;
-
-    window.showSection = function(sec) {
-      const home = document.getElementById('homeView'), admin = document.getElementById('adminView');
-      const lockScreen = document.getElementById('adminLockScreen'), panel = document.getElementById('adminPanelContent');
-      const errEl = document.getElementById('adminLoginError'), passInput = document.getElementById('adminPasswordInput');
-      if (sec === 'admin') {
-        home.classList.add('hidden');
-        admin.classList.remove('hidden');
-        if (isAdminUnlocked) {
-          lockScreen.classList.add('hidden');
-          panel.classList.remove('hidden');
-          renderAdminReviews();
-        } else {
-          panel.classList.add('hidden');
-          lockScreen.classList.remove('hidden');
-          if (errEl) errEl.classList.add('hidden');
-          if (passInput) { passInput.value = ''; setTimeout(() => passInput.focus(), 100); }
-        }
-      } else {
-        admin.classList.add('hidden');
-        home.classList.remove('hidden');
-      }
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('nav-active', b.getAttribute('data-nav') === sec));
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
-
-    window.logoutAdmin = function() {
-      isAdminUnlocked = false;
-      showSection('admin');
-    };
-
-    window.setLang = function(lang) {
+    let lang = "ar";
+    document.getElementById("langToggle").addEventListener("click", () => {
+      lang = lang === "ar" ? "en" : "ar";
       document.documentElement.lang = lang;
-      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (I18N[lang] && I18N[lang][key]) el.textContent = I18N[lang][key];
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (i18n[lang][k]) el.textContent = i18n[lang][k];
       });
-      document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
-      });
-    };
-
-    window.toggleMusic = function() {
-      const audio = document.getElementById('bgMusic'), icon = document.getElementById('musicIcon'), label = document.getElementById('musicLabel');
-      if (!audio) return;
-      if (audio.paused) { audio.play().then(() => { icon.setAttribute('data-lucide', 'volume-2'); label.textContent = 'إيقاف الموسيقى'; lucide.createIcons(); }).catch(() => {}); }
-      else { audio.pause(); icon.setAttribute('data-lucide', 'volume-x'); label.textContent = 'تشغيل الموسيقى'; lucide.createIcons(); }
-    };
-
-    const REVIEWS_KEY = 'aqua_house_reviews';
-    function loadReviews() { try { return JSON.parse(localStorage.getItem(REVIEWS_KEY) || '[]'); } catch (_) { return []; } }
-    function saveReviews(arr) { try { localStorage.setItem(REVIEWS_KEY, JSON.stringify(arr.slice(0, 50))); } catch (_) {} }
-    function maskPhone(p) { const c = String(p || '').replace(/\s+/g, ''); return c.length <= 4 ? c : c.slice(0, 3) + '****' + c.slice(-3); }
-    function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
-
-    window.deleteReview = function(index) {
-      const saved = loadReviews();
-      saved.splice(index, 1);
-      saveReviews(saved);
-      renderReviews();
-      renderAdminReviews();
-    };
-
-    function renderReviews() {
-      const list = document.getElementById('reviewsList'), badge = document.getElementById('avgRatingBadge');
-      if (!list) return;
-      const saved = loadReviews();
-      if (!saved.length) {
-        list.innerHTML = '<p class="text-slate-400 text-sm text-center">كن أول من يشارك رأيه في مجمع فنادق أكوا هاوس.</p>';
-        if (badge) badge.textContent = 'متوسط التقييم: 5.0 ★';
-        return;
-      }
-      const avg = (saved.reduce((s, r) => s + (Number(r.rating) || 5), 0) / saved.length).toFixed(1);
-      if (badge) badge.textContent = `متوسط التقييم: ${avg} ★ (${saved.length})`;
-      list.innerHTML = saved.map(r => `
-        <div class="bg-petrolDeep/70 border border-white/10 rounded-2xl p-4 space-y-1.5">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <div class="flex items-center gap-2">
-              <span class="font-bold text-white text-sm">${escapeHtml(r.name)}</span>
-              <span class="text-xs text-aquaSoft">(${escapeHtml(r.branch)})</span>
-              <span class="text-xs text-slate-400" dir="ltr">${escapeHtml(maskPhone(r.phone))}</span>
-            </div>
-            <span class="text-amber-400 text-sm tracking-wide">${'★'.repeat(r.rating) + '☆'.repeat(5 - r.rating)}</span>
-          </div>
-          <p class="text-slate-300 text-sm leading-relaxed">${escapeHtml(r.text)}</p>
-          <p class="text-[11px] text-slate-500">${escapeHtml(r.date || '')}</p>
-        </div>`).join('');
-    }
-
-    function renderAdminReviews() {
-      const list = document.getElementById('adminReviewsList');
-      if (!list) return;
-      const saved = loadReviews();
-      if (!saved.length) { list.innerHTML = '<p class="text-slate-400 text-sm text-center py-6">لا توجد آراء مسجلة حالياً.</p>'; return; }
-      list.innerHTML = saved.map((r, i) => `
-        <div class="bg-petrolDeep/80 border border-white/10 rounded-2xl p-4 flex items-start justify-between gap-4">
-          <div class="space-y-1">
-            <p class="font-bold text-white text-sm">${escapeHtml(r.name)} <span class="text-xs text-aquaSoft font-normal">(${escapeHtml(r.branch)})</span></p>
-            <p class="text-xs text-slate-400" dir="ltr">${escapeHtml(r.phone)}</p>
-            <p class="text-slate-300 text-sm">${escapeHtml(r.text)}</p>
-          </div>
-          <button type="button" onclick="deleteReview(${i})" class="shrink-0 bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 border border-rose-400/30 px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">حذف</button>
-        </div>`).join('');
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      document.querySelectorAll('img').forEach(img => { img.setAttribute('draggable', 'false'); img.setAttribute('decoding', 'async'); });
-      if (typeof lucide !== 'undefined') lucide.createIcons();
-
-      const adminLoginForm = document.getElementById('adminLoginForm');
-      if (adminLoginForm) {
-        adminLoginForm.addEventListener('submit', e => {
-          e.preventDefault();
-          const input = document.getElementById('adminPasswordInput');
-          const errEl = document.getElementById('adminLoginError');
-          const lockScreen = document.getElementById('adminLockScreen');
-          const panel = document.getElementById('adminPanelContent');
-          if (input && input.value.trim() === ADMIN_PASS) {
-            isAdminUnlocked = true;
-            errEl.classList.add('hidden');
-            lockScreen.classList.add('hidden');
-            panel.classList.remove('hidden');
-            renderAdminReviews();
-          } else if (errEl) {
-            errEl.textContent = 'كلمة المرور غير صحيحة، حاول مرة أخرى.';
-            errEl.classList.remove('hidden');
-          }
-        });
-      }
-
-      const slides = Array.from(document.querySelectorAll('#homeCoverflow .coverflow-slide'));
-      const dots = document.getElementById('homeCFDots');
-      let active = 0, timer = null;
-      function renderCF() {
-        const total = slides.length, isMobile = window.innerWidth < 640, step = isMobile ? 120 : 210;
-        slides.forEach((s, i) => {
-          let diff = i - active; if (diff > total / 2) diff -= total; if (diff < -total / 2) diff += total;
-          const abs = Math.abs(diff);
-          if (diff === 0) { s.style.transform = 'translate3d(0,0,60px) scale(1.04)'; s.style.opacity = '1'; s.style.zIndex = '30'; }
-          else if (abs === 1) { const d = diff > 0 ? 1 : -1; s.style.transform = `translate3d(${d * step}px,8px,-70px) scale(0.84) rotateY(${d * -28}deg)`; s.style.opacity = '0.78'; s.style.zIndex = '20'; }
-          else { const d = diff > 0 ? 1 : -1; s.style.transform = `translate3d(${d * step * 1.5}px,18px,-170px) scale(0.68) rotateY(${d * -42}deg)`; s.style.opacity = isMobile ? '0' : '0.4'; s.style.zIndex = '10'; }
-        });
-        if (dots) {
-          dots.innerHTML = '';
-          slides.forEach((_, i) => {
-            const b = document.createElement('button'); b.type = 'button';
-            b.className = 'h-2 rounded-full transition-all cursor-pointer ' + (i === active ? 'w-7 bg-aquaAccent' : 'w-2 bg-white/30');
-            b.onclick = () => { active = i; renderCF(); startCF(); }; dots.appendChild(b);
-          });
-        }
-      }
-      window.moveHomeCF = dir => { active = (active + dir + slides.length) % slides.length; renderCF(); startCF(); };
-      function startCF() { if (timer) clearInterval(timer); timer = setInterval(() => { active = (active + 1) % slides.length; renderCF(); }, 2200); }
-      if (slides.length) { window.addEventListener('resize', renderCF); renderCF(); startCF(); }
-
-      document.querySelectorAll('.tilt-card').forEach(card => {
-        card.addEventListener('mousemove', e => {
-          const r = card.getBoundingClientRect();
-          const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-          card.style.transform = `perspective(1100px) rotateX(${((0.5 - py) * 7).toFixed(2)}deg) rotateY(${((px - 0.5) * 7).toFixed(2)}deg) translateY(-4px)`;
-        });
-        card.addEventListener('mouseleave', () => { card.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg) translateY(0px)'; });
-      });
-
-      const form = document.getElementById('reviewForm'), nameEl = document.getElementById('revName'), phoneEl = document.getElementById('revPhone'), branchEl = document.getElementById('revBranch'), textEl = document.getElementById('revText'), msgEl = document.getElementById('revMsg'), starBtns = Array.from(document.querySelectorAll('#starPicker .star-btn'));
-      let selectedRating = 5;
-      function updateStars(val) {
-        selectedRating = val;
-        starBtns.forEach(btn => {
-          const s = Number(btn.getAttribute('data-star')), icon = btn.querySelector('svg, i');
-          if (!icon) return;
-          if (s <= val) { btn.classList.add('text-amber-400'); btn.classList.remove('text-slate-500'); icon.classList.add('fill-amber-400'); }
-          else { btn.classList.remove('text-amber-400'); btn.classList.add('text-slate-500'); icon.classList.remove('fill-amber-400'); }
-        });
-      }
-      starBtns.forEach(btn => btn.addEventListener('click', () => updateStars(Number(btn.getAttribute('data-star')))));
-      if (form) {
-        form.addEventListener('submit', e => {
-          e.preventDefault();
-          const name = nameEl.value.trim(), phone = phoneEl.value.trim(), branch = branchEl.value, text = textEl.value.trim();
-          if (name.length < 2 || phone.replace(/\D/g, '').length < 10 || text.length < 3) {
-            msgEl.textContent = 'من فضلك اكتب الاسم ورقم الموبايل (10 أرقام على الأقل) ورأيك.';
-            msgEl.className = 'text-sm font-semibold rounded-xl px-4 py-2.5 text-center bg-rose-500/15 text-rose-300 border border-rose-400/30';
-            return;
-          }
-          const saved = loadReviews();
-          saved.unshift({ name, phone, branch, rating: selectedRating, text, date: new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: 'short', day: 'numeric' }) });
-          saveReviews(saved);
-          form.reset(); updateStars(5);
-          msgEl.textContent = 'شكراً لك! تم إضافة رأيك بنجاح.';
-          msgEl.className = 'text-sm font-semibold rounded-xl px-4 py-2.5 text-center bg-emerald-500/15 text-emerald-300 border border-emerald-400/30';
-          renderReviews();
-        });
-      }
-      renderReviews();
-
-      (function initParallaxAndBokeh() {
-        const bgImg = document.getElementById('parallax-bg-img'), progressBar = document.getElementById('scrollProgressBar'), canvas = document.getElementById('bokeh-canvas');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        let scrollY = 0, targetScrollY = 0, mouseX = 0, mouseY = 0, w = 0, h = 0;
-        const resize = () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; };
-        resize(); window.addEventListener('resize', resize);
-        window.addEventListener('scroll', () => {
-          targetScrollY = window.scrollY;
-          if (progressBar) { const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight); progressBar.style.width = `${(targetScrollY / maxS) * 100}%`; }
-        }, { passive: true });
-        window.addEventListener('mousemove', e => { mouseX = (e.clientX / window.innerWidth - 0.5) * 2; mouseY = (e.clientY / window.innerHeight - 0.5) * 2; }, { passive: true });
-        const particles = Array.from({ length: window.innerWidth < 768 ? 22 : 38 }, () => ({
-          x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight,
-          r: 1.5 + Math.random() * 4.5, vy: -0.15 - Math.random() * 0.25, vx: (Math.random() - 0.5) * 0.18, alpha: 0.08 + Math.random() * 0.22
-        }));
-        function frame() {
-          scrollY += (targetScrollY - scrollY) * 0.06;
-          if (bgImg) bgImg.style.transform = `translate3d(${-mouseX * 14}px, ${-scrollY * 0.06 - mouseY * 10}px, 0) scale(1.08)`;
-          ctx.clearRect(0, 0, w, h);
-          for (const pt of particles) {
-            pt.y += pt.vy; pt.x += pt.vx + mouseX * 0.08;
-            if (pt.y < -12) pt.y = h + 12; if (pt.x < -12) pt.x = w + 12; if (pt.x > w + 12) pt.x = -12;
-            ctx.beginPath(); ctx.arc(pt.x, (pt.y - scrollY * 0.04) % h, pt.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(125, 211, 252, ${pt.alpha})`; ctx.fill();
-          }
-          requestAnimationFrame(frame);
-        }
-        requestAnimationFrame(frame);
-      })();
+      document.getElementById("langToggle").textContent = i18n[lang].toggle;
     });
+
+    const notesKey = "aqua_admin_notes";
+    const listEl = document.getElementById("notesList");
+    const renderNotes = () => {
+      const items = JSON.parse(localStorage.getItem(notesKey) || "[]");
+      listEl.innerHTML = items.map(t => `<li class="px-3 py-2 rounded-lg bg-slate-950 border border-white/10">${t}</li>`).join("");
+    };
+    document.getElementById("saveNote").addEventListener("click", () => {
+      const val = document.getElementById("noteInput").value.trim();
+      if (!val) return;
+      const items = JSON.parse(localStorage.getItem(notesKey) || "[]");
+      items.unshift(val);
+      localStorage.setItem(notesKey, JSON.stringify(items));
+      document.getElementById("noteInput").value = "";
+      renderNotes();
+    });
+    renderNotes();
   </script>
 </body>
 </html>

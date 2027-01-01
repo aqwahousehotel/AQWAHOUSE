@@ -1,348 +1,59 @@
-﻿<!DOCTYPE html>
-<html lang="ar" dir="rtl" class="scroll-smooth">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="referrer" content="no-referrer" />
-  <title>فندق أكوا هاوس — فرع مطروح | دار المياه</title>
-  <meta name="description" content="فندق أكوا هاوس فرع مطروح — شاليه غرفة واحدة وشاليه غرفتين، شاطئ خاص، حمام سباحة، وصالة ألعاب." />
-  <link rel="icon" type="image/webp" href="images/logo.webp" />
+  <title>فرع مطروح | أكوا هاوس</title>
+  <meta name="description" content="وحدات الإقامة والشاليهات والأسعار في فرع مطروح التابع لأكوا هاوس." />
+  <link rel="icon" href="images/logo.webp" type="image/webp" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: { petrol: '#0A2538', petrolDeep: '#061826', aquaAccent: '#38BDF8', aquaSoft: '#7DD3FC' },
-          fontFamily: { cairo: ['Cairo', 'sans-serif'] }
-        }
-      }
-    };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <style>
-    body { font-family: 'Cairo', sans-serif; background-color: #061826; color: #F8FAFC; overflow-x: hidden; }
-    .coverflow-stage { perspective: 1200px; transform-style: preserve-3d; }
-    .coverflow-slide {
-      position: absolute; inset: 0; margin: auto; width: 280px; height: 190px;
-      border-radius: 1.25rem; overflow: hidden; border: 1px solid rgba(56, 189, 248, 0.35);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease; cursor: pointer;
-    }
-    @media (min-width: 640px) { .coverflow-slide { width: 420px; height: 260px; } }
-    .room-3d-img-box { position: relative; cursor: zoom-in; overflow: hidden; background: rgba(6, 24, 38, 0.85); }
-    .room-3d-img-box .zoom-hint {
-      position: absolute; top: 12px; left: 12px; background: rgba(6, 24, 38, 0.78); color: #7DD3FC;
-      padding: 8px; border-radius: 9999px; border: 1px solid rgba(56, 189, 248, 0.4); pointer-events: none;
-    }
-    .room-thumb { border: 2px solid transparent; border-radius: 0.75rem; overflow: hidden; background: rgba(6, 24, 38, 0.9); padding: 0; width: fit-content; }
-    .room-thumb.active { border-color: #38BDF8; transform: scale(1.04); }
-    .lang-btn.active { background: #38BDF8; color: #061826; }
-  </style>
 </head>
-<body class="min-h-screen relative">
-  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-    <img src="https://placehold.co/1920x1080/0A2538/7DD3FC?text=Aqua+House+Matrouh+Background" alt="خلفية فرع مطروح" class="w-full h-full object-cover opacity-80" />
-    <div class="absolute inset-0 bg-gradient-to-b from-petrolDeep/60 via-petrol/50 to-petrolDeep/85"></div>
-    <canvas id="bokeh-canvas" class="absolute inset-0 w-full h-full"></canvas>
-  </div>
-
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-petrolDeep/80 border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-      <a href="index.html" class="flex items-center gap-2 text-aquaSoft hover:text-white transition font-semibold text-sm sm:text-base"><i data-lucide="arrow-right" class="w-4 h-4"></i><span data-i18n="home">البوابة الرئيسية</span></a>
-      <div class="hidden sm:flex items-center gap-2">
-        <img src="images/logo.webp" alt="شعار أكوا هاوس" class="w-8 h-8 object-contain rounded-lg border border-aquaAccent/30 bg-white/5 p-0.5" />
-        <span class="font-bold text-white text-sm sm:text-base" data-i18n="nav_title">أكوا هاوس — مطروح</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <div class="flex items-center bg-white/5 border border-white/15 rounded-full p-0.5 text-[11px] font-bold">
-          <button type="button" onclick="setLang('ar')" data-lang="ar" class="lang-btn active px-2 py-1 rounded-full transition cursor-pointer">AR</button>
-          <button type="button" onclick="setLang('en')" data-lang="en" class="lang-btn px-2 py-1 rounded-full text-slate-300 hover:text-white transition cursor-pointer">EN</button>
-          <button type="button" onclick="setLang('fr')" data-lang="fr" class="lang-btn px-2 py-1 rounded-full text-slate-300 hover:text-white transition cursor-pointer">FR</button>
-        </div>
-        <a href="tel:01113257546" class="inline-flex items-center gap-1.5 bg-aquaAccent/15 text-aquaSoft border border-aquaAccent/30 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold"><i data-lucide="phone-call" class="w-3.5 h-3.5"></i><span data-i18n="inquiry">استعلام</span></a>
-      </div>
+<body class="bg-slate-950 text-white min-h-screen">
+  <header class="border-b border-white/10 bg-slate-900/80 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="images/logo.webp" alt="شعار أكوا هاوس" class="w-10 h-10 rounded-lg object-cover" />
+        <span class="font-bold">أكوا هاوس — مطروح</span>
+      </a>
+      <nav class="flex items-center gap-4 text-sm">
+        <a href="index.html" class="hover:text-cyan-300">الرئيسية</a>
+        <a href="al-manhal.html" class="hover:text-cyan-300">المنهل</a>
+        <a href="ismailia.html" class="hover:text-cyan-300">الإسماعيلية</a>
+      </nav>
     </div>
   </header>
 
-  <section class="pt-10 pb-14 px-4 sm:px-6 text-center max-w-5xl mx-auto">
-    <h1 class="text-3xl sm:text-5xl font-extrabold text-white mb-2" data-i18n="hotel_name">فندق أكوا هاوس</h1>
-    <div class="flex items-center justify-center gap-3 mb-5">
-      <span class="h-px w-10 sm:w-16 bg-gradient-to-l from-aquaAccent to-transparent"></span>
-      <span class="text-aquaSoft text-base sm:text-xl font-semibold" data-i18n="branch_name">فرع مطروح</span>
-      <span class="h-px w-10 sm:w-16 bg-gradient-to-r from-aquaAccent to-transparent"></span>
-    </div>
-    <p class="text-slate-300 text-sm sm:text-base mb-8" data-i18n="hero_desc">شاطئ خاص • حمام سباحة • صالة ألعاب. السعر يتحدد حسب الموسم، اتصل للاستعلام.</p>
-    <div id="matrouhCoverflowWrap" class="relative h-[220px] sm:h-[290px] w-full max-w-4xl mx-auto mb-4">
-      <div id="matrouhCoverflow" class="coverflow-stage relative w-full h-full">
-        <div class="coverflow-slide"><img src="https://placehold.co/800x500/0A2538/7DD3FC?text=Matrouh+1" alt="مطروح 1" class="w-full h-full object-cover" /></div>
-        <div class="coverflow-slide"><img src="https://placehold.co/800x500/0C354D/7DD3FC?text=Private+Beach" alt="الشاطئ الخاص" class="w-full h-full object-cover" /></div>
-        <div class="coverflow-slide"><img src="https://placehold.co/800x500/082F49/7DD3FC?text=Swimming+Pool" alt="حمام سباحة" class="w-full h-full object-cover" /></div>
-        <div class="coverflow-slide"><img src="https://placehold.co/800x500/06263A/7DD3FC?text=Matrouh+Chalet" alt="شاليهات مطروح" class="w-full h-full object-cover" /></div>
-      </div>
-      <button type="button" onclick="moveMatrouhCF(-1)" class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-40 bg-petrolDeep/80 hover:bg-aquaAccent text-white hover:text-petrolDeep p-2.5 rounded-full border border-white/15 cursor-pointer"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
-      <button type="button" onclick="moveMatrouhCF(1)" class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-40 bg-petrolDeep/80 hover:bg-aquaAccent text-white hover:text-petrolDeep p-2.5 rounded-full border border-white/15 cursor-pointer"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
-    </div>
-    <div id="matrouhCFDots" class="flex items-center justify-center gap-2"></div>
-  </section>
+  <main class="max-w-6xl mx-auto px-4 py-10 space-y-10">
+    <section class="space-y-2">
+      <h1 class="text-3xl font-extrabold">فرع مطروح</h1>
+      <p class="text-slate-300">شقق ووحدات عائلية قريبة من البحر مع تجهيزات كاملة.</p>
+    </section>
 
-  <section class="py-10 px-4 sm:px-6 max-w-6xl mx-auto space-y-10">
-    <article class="bg-white/5 border border-white/10 rounded-3xl p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-      <div class="lg:col-span-6 space-y-3">
-        <div class="room-3d-img-box rounded-2xl border border-white/10 h-64 flex items-center justify-center"><img id="mCh1Main" src="https://placehold.co/800x550/0A2538/7DD3FC?text=Chalet+1+Room" alt="شاليه غرفة واحدة" class="max-w-full max-h-full object-contain" /></div>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="swapRoomImg('mCh1Main', this, 'https://placehold.co/800x550/0A2538/7DD3FC?text=Chalet+1+Room')" class="room-thumb active"><img src="https://placehold.co/800x550/0A2538/7DD3FC?text=Chalet+1+Room" alt="1" class="h-14 w-auto object-contain block" /></button>
-          <button type="button" onclick="swapRoomImg('mCh1Main', this, 'https://placehold.co/800x550/082F49/7DD3FC?text=Chalet+1+-+2')" class="room-thumb"><img src="https://placehold.co/800x550/082F49/7DD3FC?text=Chalet+1+-+2" alt="2" class="h-14 w-auto object-contain block" /></button>
+    <section class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <article class="rounded-2xl overflow-hidden bg-slate-900 border border-white/10">
+        <img src="images/matrouh/apt-1.jpeg" alt="غرفة نوم شقة مطروح" class="w-full h-52 object-cover" />
+        <div class="p-4 space-y-1">
+          <h2 class="font-bold text-lg">غرفة النوم الرئيسية</h2>
+          <p class="text-sm text-slate-400">سرير مزدوج، تكييف، وإضاءة هادئة.</p>
         </div>
-      </div>
-      <div class="lg:col-span-6 space-y-3"><h3 class="text-2xl font-bold text-white" data-i18n="ch1_title">شاليه غرفة واحدة</h3><p class="text-slate-300 text-sm" data-i18n="ch1_desc">السعر يتغير حسب الموسم — اتصل للاستعلام عن الأسعار والتوافر.</p></div>
-    </article>
-
-    <article class="bg-white/5 border border-white/10 rounded-3xl p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-      <div class="lg:col-span-6 space-y-3 lg:order-2">
-        <div class="room-3d-img-box rounded-2xl border border-white/10 h-64 flex items-center justify-center"><img id="mCh2Main" src="https://placehold.co/800x550/0A2538/7DD3FC?text=Chalet+2+Rooms" alt="شاليه غرفتين" class="max-w-full max-h-full object-contain" /></div>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="swapRoomImg('mCh2Main', this, 'https://placehold.co/800x550/0A2538/7DD3FC?text=Chalet+2+Rooms')" class="room-thumb active"><img src="https://placehold.co/800x550/0A2538/7DD3FC?text=Chalet+2+Rooms" alt="1" class="h-14 w-auto object-contain block" /></button>
-          <button type="button" onclick="swapRoomImg('mCh2Main', this, 'https://placehold.co/800x550/082F49/7DD3FC?text=Chalet+2+-+2')" class="room-thumb"><img src="https://placehold.co/800x550/082F49/7DD3FC?text=Chalet+2+-+2" alt="2" class="h-14 w-auto object-contain block" /></button>
-        </div>
-      </div>
-      <div class="lg:col-span-6 space-y-3 lg:order-1"><h3 class="text-2xl font-bold text-white" data-i18n="ch2_title">شاليه غرفتين</h3><p class="text-slate-300 text-sm" data-i18n="ch2_desc">مثالي للعائلات — السعر يتغير حسب الموسم.</p></div>
-    </article>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
-      <article class="bg-white/5 border border-white/10 rounded-3xl p-5 space-y-3">
-        <div class="room-3d-img-box rounded-2xl border border-white/10 h-56 flex items-center justify-center"><img id="beachMain" src="https://placehold.co/800x550/0C354D/7DD3FC?text=Private+Beach+-+1" alt="الشاطئ الخاص - 1" class="max-w-full max-h-full object-contain transition-opacity duration-200" /></div>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="swapRoomImg('beachMain', this, 'https://placehold.co/800x550/0C354D/7DD3FC?text=Private+Beach+-+1')" class="room-thumb active"><img src="https://placehold.co/800x550/0C354D/7DD3FC?text=Private+Beach+-+1" alt="شاطئ 1" class="h-12 w-auto object-contain block" /></button>
-          <button type="button" onclick="swapRoomImg('beachMain', this, 'https://placehold.co/800x550/082F49/7DD3FC?text=Private+Beach+-+2')" class="room-thumb"><img src="https://placehold.co/800x550/082F49/7DD3FC?text=Private+Beach+-+2" alt="شاطئ 2" class="h-12 w-auto object-contain block" /></button>
-          <button type="button" onclick="swapRoomImg('beachMain', this, 'https://placehold.co/800x550/06263A/7DD3FC?text=Private+Beach+-+3')" class="room-thumb"><img src="https://placehold.co/800x550/06263A/7DD3FC?text=Private+Beach+-+3" alt="شاطئ 3" class="h-12 w-auto object-contain block" /></button>
-        </div>
-        <h3 class="text-xl font-bold text-white" data-i18n="beach_title">الشاطئ الخاص</h3>
       </article>
-      <article class="bg-white/5 border border-white/10 rounded-3xl p-5 space-y-3">
-        <div class="room-3d-img-box rounded-2xl border border-white/10 h-56 flex items-center justify-center"><img id="mPoolMain" src="https://placehold.co/800x550/082F49/7DD3FC?text=Swimming+Pool+-+1" alt="حمام سباحة - 1" class="max-w-full max-h-full object-contain transition-opacity duration-200" /></div>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="swapRoomImg('mPoolMain', this, 'https://placehold.co/800x550/082F49/7DD3FC?text=Swimming+Pool+-+1')" class="room-thumb active"><img src="https://placehold.co/800x550/082F49/7DD3FC?text=Swimming+Pool+-+1" alt="مسبح 1" class="h-12 w-auto object-contain block" /></button>
-          <button type="button" onclick="swapRoomImg('mPoolMain', this, 'https://placehold.co/800x550/0C354D/7DD3FC?text=Swimming+Pool+-+2')" class="room-thumb"><img src="https://placehold.co/800x550/0C354D/7DD3FC?text=Swimming+Pool+-+2" alt="مسبح 2" class="h-12 w-auto object-contain block" /></button>
-          <button type="button" onclick="swapRoomImg('mPoolMain', this, 'https://placehold.co/800x550/0A2538/7DD3FC?text=Swimming+Pool+-+3')" class="room-thumb"><img src="https://placehold.co/800x550/0A2538/7DD3FC?text=Swimming+Pool+-+3" alt="مسبح 3" class="h-12 w-auto object-contain block" /></button>
+
+      <article class="rounded-2xl overflow-hidden bg-slate-900 border border-white/10">
+        <img src="images/matrouh/apt-2.jpeg" alt="مطبخ شقة مطروح" class="w-full h-52 object-cover" />
+        <div class="p-4 space-y-1">
+          <h2 class="font-bold text-lg">المطبخ المفتوح</h2>
+          <p class="text-sm text-slate-400">مجهز بثلاجة وأجهزة أساسية للإقامة الطويلة.</p>
         </div>
-        <h3 class="text-xl font-bold text-white" data-i18n="pool_title">حمام سباحة</h3>
       </article>
-    </div>
-  </section>
 
-  <section class="py-10 px-4 sm:px-6 max-w-5xl mx-auto">
-    <h2 class="text-2xl font-bold text-white text-center mb-6" data-i18n="rules_title">تعليمات وسياسات فرع مطروح</h2>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <div class="bg-white/5 border border-white/10 rounded-2xl p-4"><h3 class="font-bold text-white mb-1">الحجز للمصريين فقط</h3><p class="text-slate-300 text-sm">متاح للمصريين فقط.</p></div>
-      <div class="bg-white/5 border border-white/10 rounded-2xl p-4"><h3 class="font-bold text-white mb-1">إثبات الهوية الرسمي</h3><p class="text-slate-300 text-sm">إحضار بطاقة الرقم القومي السارية.</p></div>
-      <div class="bg-white/5 border border-white/10 rounded-2xl p-4"><h3 class="font-bold text-white mb-1">الأسعار حسب الموسم</h3><p class="text-slate-300 text-sm">تواصل معنا لمعرفة السعر الحالي.</p></div>
-      <div class="bg-white/5 border border-white/10 rounded-2xl p-4"><h3 class="font-bold text-white mb-1">مواعيد الدخول والمغادرة</h3><p class="text-slate-300 text-sm">وفقاً لتعليمات إدارة الفندق.</p></div>
-      <div class="bg-white/5 border border-white/10 rounded-2xl p-4 md:col-span-2 md:max-w-md md:mx-auto w-full text-center"><h3 class="font-bold text-white mb-1">الهدوء والمحافظة على المحتويات</h3><p class="text-slate-300 text-sm">الالتزام بالهدوء العام والخصوصية داخل الفرع ومرافقه.</p></div>
-    </div>
-  </section>
-
-  <section class="py-8 px-4 text-center flex flex-wrap items-center justify-center gap-4">
-    <a href="tel:01113257546" class="inline-flex items-center gap-2 bg-aquaAccent hover:bg-sky-300 text-petrolDeep font-bold px-6 py-3 rounded-full transition"><i data-lucide="smartphone" class="w-5 h-5"></i><span>01113257546</span></a>
-    <a href="tel:0464939166" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-bold px-6 py-3 rounded-full border border-white/20 transition"><i data-lucide="phone" class="w-5 h-5 text-aquaAccent"></i><span>0464939166</span></a>
-    <a href="https://maps.app.goo.gl/BQrXj4qJAqgfwYDc6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-bold px-6 py-3 rounded-full border border-white/20 transition"><i data-lucide="map-pin" class="w-5 h-5 text-aquaAccent"></i><span data-i18n="map_btn">الموقع على خرائط جوجل</span></a>
-  </section>
-
-  <section id="reviews" class="py-12 px-4 sm:px-6 max-w-4xl mx-auto">
-    <div class="bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-8 backdrop-blur-sm shadow-xl">
-      <div class="text-center mb-6">
-        <div class="inline-flex items-center gap-2 bg-aquaAccent/15 text-aquaSoft border border-aquaAccent/30 px-4 py-1 rounded-full text-xs font-bold mb-3"><i data-lucide="message-square-heart" class="w-4 h-4"></i><span data-i18n="reviews_badge">آراء النزلاء</span></div>
-        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2" data-i18n="reviews_title">شاركنا رأيك وتجربتك</h2>
-        <p class="text-slate-400 text-sm">لإضافة تقييمك، يرجى كتابة الاسم ورقم الموبايل أولاً ثم كتابة رأيك.</p>
-      </div>
-      <form id="reviewForm" class="space-y-4 mb-8">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div><label for="revName" class="block text-sm text-slate-300 mb-1.5">الاسم بالكامل <span class="text-rose-400">*</span></label><input id="revName" type="text" required placeholder="مثال: أحمد محمد" class="w-full bg-petrolDeep border border-white/15 rounded-xl px-4 py-3 text-white text-sm placeholder:text-slate-500 focus:outline-none focus:border-aquaAccent" /></div>
-          <div><label for="revPhone" class="block text-sm text-slate-300 mb-1.5">رقم الموبايل <span class="text-rose-400">*</span></label><input id="revPhone" type="tel" required dir="ltr" placeholder="01XXXXXXXXX" pattern="[0-9+\s\-]{10,15}" class="w-full bg-petrolDeep border border-white/15 rounded-xl px-4 py-3 text-white text-sm text-right placeholder:text-slate-500 focus:outline-none focus:border-aquaAccent" /></div>
+      <article class="rounded-2xl overflow-hidden bg-slate-900 border border-white/10">
+        <img src="images/matrouh/apt-3.jpeg" alt="ريسبشن شقة مطروح" class="w-full h-52 object-cover" />
+        <div class="p-4 space-y-1">
+          <h2 class="font-bold text-lg">الريسبشن والسفرة</h2>
+          <p class="text-sm text-slate-400">مساحة واسعة للعائلات والمجموعات.</p>
         </div>
-        <div>
-          <label class="block text-sm text-slate-300 mb-1.5">التقييم</label>
-          <div id="starPicker" class="flex items-center gap-1.5">
-            <button type="button" data-star="1" class="star-btn text-amber-400 hover:scale-110 transition cursor-pointer"><i data-lucide="star" class="w-6 h-6 fill-amber-400"></i></button>
-            <button type="button" data-star="2" class="star-btn text-amber-400 hover:scale-110 transition cursor-pointer"><i data-lucide="star" class="w-6 h-6 fill-amber-400"></i></button>
-            <button type="button" data-star="3" class="star-btn text-amber-400 hover:scale-110 transition cursor-pointer"><i data-lucide="star" class="w-6 h-6 fill-amber-400"></i></button>
-            <button type="button" data-star="4" class="star-btn text-amber-400 hover:scale-110 transition cursor-pointer"><i data-lucide="star" class="w-6 h-6 fill-amber-400"></i></button>
-            <button type="button" data-star="5" class="star-btn text-amber-400 hover:scale-110 transition cursor-pointer"><i data-lucide="star" class="w-6 h-6 fill-amber-400"></i></button>
-          </div>
-        </div>
-        <div><label for="revText" class="block text-sm text-slate-300 mb-1.5">رأيك في الإقامة <span class="text-rose-400">*</span></label><textarea id="revText" rows="3" required placeholder="اكتب رأيك وتجربتك في فرع مطروح..." class="w-full bg-petrolDeep border border-white/15 rounded-xl px-4 py-3 text-white text-sm placeholder:text-slate-500 focus:outline-none focus:border-aquaAccent resize-none"></textarea></div>
-        <p id="revMsg" class="hidden text-sm font-semibold rounded-xl px-4 py-2.5 text-center"></p>
-        <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-aquaAccent hover:bg-sky-300 text-petrolDeep font-bold px-8 py-3 rounded-full transition shadow-lg cursor-pointer"><i data-lucide="send" class="w-4 h-4"></i><span>إرسال الرأي</span></button>
-      </form>
-      <div id="reviewsList" class="space-y-3 border-t border-white/10 pt-6"><p id="noReviewsHint" class="text-slate-400 text-sm text-center">كن أول من يشارك رأيه في فرع مطروح.</p></div>
-    </div>
-  </section>
-
-  <footer class="border-t border-white/10 py-6 text-center text-slate-400 text-xs mt-8">© 2026 مجمع فنادق أكوا هاوس — فرع مطروح</footer>
-
-  <div id="imgLightbox" onclick="closeLightbox(event)" class="hidden fixed inset-0 z-50 bg-black/90 items-center justify-center p-4">
-    <button type="button" onclick="closeLightbox()" class="absolute top-5 left-5 bg-white/10 text-white p-2.5 rounded-full cursor-pointer"><i data-lucide="x" class="w-6 h-6"></i></button>
-    <div class="max-w-4xl max-h-[85vh] flex flex-col items-center gap-3">
-      <img id="lightboxImg" src="" alt="" class="max-w-full max-h-[75vh] object-contain rounded-xl border border-white/15" />
-      <p id="lightboxCaption" class="text-slate-200 text-sm"></p>
-    </div>
-  </div>
-
-  <script>
-    const I18N = {
-      ar: {
-        home: 'البوابة الرئيسية', nav_title: 'أكوا هاوس — مطروح', inquiry: 'استعلام',
-        hotel_name: 'فندق أكوا هاوس', branch_name: 'فرع مطروح',
-        hero_desc: 'شاطئ خاص • حمام سباحة • صالة ألعاب. السعر يتحدد حسب الموسم، اتصل للاستعلام.',
-        ch1_title: 'شاليه غرفة واحدة', ch1_desc: 'السعر يتغير حسب الموسم — اتصل للاستعلام عن الأسعار والتوافر.',
-        ch2_title: 'شاليه غرفتين', ch2_desc: 'مثالي للعائلات — السعر يتغير حسب الموسم.',
-        beach_title: 'الشاطئ الخاص', pool_title: 'حمام سباحة',
-        rules_title: 'تعليمات وسياسات فرع مطروح', map_btn: 'الموقع على خرائط جوجل',
-        reviews_badge: 'آراء النزلاء', reviews_title: 'شاركنا رأيك وتجربتك'
-      },
-      en: {
-        home: 'Home Portal', nav_title: 'Aqua House — Matrouh', inquiry: 'Inquire',
-        hotel_name: 'Aqua House Hotel', branch_name: 'Matrouh Branch',
-        hero_desc: 'Private Beach • Swimming Pool • Games Hall. Seasonal rates, call for details.',
-        ch1_title: '1-Bedroom Chalet', ch1_desc: 'Rates vary by season — call to check availability and prices.',
-        ch2_title: '2-Bedroom Chalet', ch2_desc: 'Ideal for families — rates vary by season.',
-        beach_title: 'Private Beach', pool_title: 'Swimming Pool',
-        rules_title: 'Matrouh Branch Policies', map_btn: 'Location on Google Maps',
-        reviews_badge: 'Guest Reviews', reviews_title: 'Share Your Experience'
-      },
-      fr: {
-        home: 'Accueil', nav_title: 'Aqua House — Matrouh', inquiry: 'Infos',
-        hotel_name: 'Hôtel Aqua House', branch_name: 'Branche Matrouh',
-        hero_desc: 'Plage Privée • Piscine • Salle de Jeux. Tarifs saisonniers, appelez pour info.',
-        ch1_title: 'Chalet 1 Chambre', ch1_desc: 'Les tarifs varient selon la saison — appelez pour disponibilité.',
-        ch2_title: 'Chalet 2 Chambres', ch2_desc: 'Idéal pour les familles — tarifs selon la saison.',
-        beach_title: 'Plage Privée', pool_title: 'Piscine',
-        rules_title: 'Conditions de la Branche Matrouh', map_btn: 'Voir sur Google Maps',
-        reviews_badge: 'Avis Clients', reviews_title: 'Partagez Votre Expérience'
-      }
-    };
-    window.setLang = function(lang) {
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (I18N[lang] && I18N[lang][key]) el.textContent = I18N[lang][key];
-      });
-      document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
-      });
-    };
-
-    document.addEventListener('DOMContentLoaded', () => {
-      document.querySelectorAll('img').forEach(img => { img.setAttribute('draggable', 'false'); img.setAttribute('decoding', 'async'); });
-      if (typeof lucide !== 'undefined') lucide.createIcons();
-
-      const mSlides = Array.from(document.querySelectorAll('#matrouhCoverflow .coverflow-slide'));
-      const mDots = document.getElementById('matrouhCFDots');
-      let mActive = 0, mTimer = null;
-      function renderCF() {
-        const total = mSlides.length, isMobile = window.innerWidth < 640, step = isMobile ? 120 : 210;
-        mSlides.forEach((s, i) => {
-          let diff = i - mActive; if (diff > total / 2) diff -= total; if (diff < -total / 2) diff += total;
-          const abs = Math.abs(diff);
-          if (diff === 0) { s.style.transform = 'translate3d(0,0,60px) scale(1.04)'; s.style.opacity = '1'; s.style.zIndex = '30'; }
-          else if (abs === 1) { const d = diff > 0 ? 1 : -1; s.style.transform = `translate3d(${d * step}px,8px,-70px) scale(0.84) rotateY(${d * -28}deg)`; s.style.opacity = '0.78'; s.style.zIndex = '20'; }
-          else { const d = diff > 0 ? 1 : -1; s.style.transform = `translate3d(${d * step * 1.5}px,18px,-170px) scale(0.68) rotateY(${d * -42}deg)`; s.style.opacity = isMobile ? '0' : '0.4'; s.style.zIndex = '10'; }
-        });
-        if (mDots) { mDots.innerHTML = ''; mSlides.forEach((_, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'h-2 rounded-full transition-all cursor-pointer ' + (i === mActive ? 'w-7 bg-aquaAccent' : 'w-2 bg-white/30'); b.onclick = () => { mActive = i; renderCF(); startCF(); }; mDots.appendChild(b); }); }
-      }
-      window.moveMatrouhCF = dir => { mActive = (mActive + dir + mSlides.length) % mSlides.length; renderCF(); startCF(); };
-      function startCF() { if (mTimer) clearInterval(mTimer); mTimer = setInterval(() => { mActive = (mActive + 1) % mSlides.length; renderCF(); }, 2000); }
-      if (mSlides.length) { window.addEventListener('resize', renderCF); renderCF(); startCF(); }
-
-      window.swapRoomImg = (id, btn, src) => {
-        const img = document.getElementById(id);
-        if (img) { img.style.opacity = '0.35'; setTimeout(() => { img.src = src; img.style.opacity = '1'; }, 150); }
-        if (btn && btn.parentElement) { btn.parentElement.querySelectorAll('.room-thumb').forEach(t => t.classList.remove('active')); btn.classList.add('active'); }
-      };
-
-      const lb = document.getElementById('imgLightbox'), lbImg = document.getElementById('lightboxImg'), lbCap = document.getElementById('lightboxCaption');
-      window.openLightbox = (src, cap) => { lbImg.src = src; lbCap.textContent = cap || ''; lb.classList.remove('hidden'); lb.classList.add('flex'); document.body.style.overflow = 'hidden'; };
-      window.closeLightbox = e => { if (e && e.target !== lb) return; lb.classList.add('hidden'); lb.classList.remove('flex'); document.body.style.overflow = ''; };
-      document.querySelectorAll('.room-3d-img-box').forEach(box => {
-        const h = document.createElement('div'); h.className = 'zoom-hint'; h.innerHTML = '<i data-lucide="maximize-2" class="w-4 h-4"></i>'; box.appendChild(h);
-        box.addEventListener('click', () => { const img = box.querySelector('img'); if (img) window.openLightbox(img.src, img.alt); });
-      });
-      if (typeof lucide !== 'undefined') lucide.createIcons();
-
-      (function initReviews() {
-        const form = document.getElementById('reviewForm'), nameEl = document.getElementById('revName'), phoneEl = document.getElementById('revPhone'), textEl = document.getElementById('revText'), msgEl = document.getElementById('revMsg'), listEl = document.getElementById('reviewsList'), noHint = document.getElementById('noReviewsHint'), starBtns = Array.from(document.querySelectorAll('#starPicker .star-btn'));
-        if (!form || !listEl) return;
-        let selectedRating = 5;
-        const STORAGE_KEY = 'aqua_house_reviews';
-        const BRANCH_NAME = 'فرع مطروح';
-        function updateStars(val) {
-          selectedRating = val;
-          starBtns.forEach(btn => {
-            const s = Number(btn.getAttribute('data-star')), icon = btn.querySelector('svg, i');
-            if (!icon) return;
-            if (s <= val) { btn.classList.add('text-amber-400'); btn.classList.remove('text-slate-500'); icon.classList.add('fill-amber-400'); }
-            else { btn.classList.remove('text-amber-400'); btn.classList.add('text-slate-500'); icon.classList.remove('fill-amber-400'); }
-          });
-        }
-        starBtns.forEach(btn => btn.addEventListener('click', () => updateStars(Number(btn.getAttribute('data-star')))));
-        function showMsg(text, ok) { msgEl.textContent = text; msgEl.className = 'text-sm font-semibold rounded-xl px-4 py-2.5 text-center ' + (ok ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/30' : 'bg-rose-500/15 text-rose-300 border border-rose-400/30'); }
-        function maskPhone(p) { const c = p.replace(/\s+/g, ''); return c.length <= 4 ? c : c.slice(0, 3) + '****' + c.slice(-3); }
-        function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
-        function renderReviews() {
-          let saved = []; try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (_) { saved = []; }
-          const branchReviews = saved.filter(r => r.branch === BRANCH_NAME);
-          if (!branchReviews.length) { if (noHint) noHint.classList.remove('hidden'); return; }
-          if (noHint) noHint.classList.add('hidden');
-          listEl.querySelectorAll('.review-card').forEach(c => c.remove());
-          branchReviews.forEach(r => {
-            const card = document.createElement('div');
-            card.className = 'review-card bg-petrolDeep/70 border border-white/10 rounded-2xl p-4 space-y-1.5';
-            card.innerHTML = `<div class="flex items-center justify-between gap-2 flex-wrap"><div class="flex items-center gap-2"><span class="font-bold text-white text-sm">${escapeHtml(r.name)}</span><span class="text-xs text-slate-400" dir="ltr">${escapeHtml(maskPhone(r.phone))}</span></div><span class="text-amber-400 text-sm tracking-wide">${'★'.repeat(r.rating) + '☆'.repeat(5 - r.rating)}</span></div><p class="text-slate-300 text-sm leading-relaxed">${escapeHtml(r.text)}</p><p class="text-[11px] text-slate-500">${escapeHtml(r.date || '')}</p>`;
-            listEl.appendChild(card);
-          });
-        }
-        form.addEventListener('submit', e => {
-          e.preventDefault();
-          const name = nameEl.value.trim(), phone = phoneEl.value.trim(), text = textEl.value.trim();
-          if (name.length < 2 || phone.replace(/\D/g, '').length < 10 || text.length < 3) { showMsg('من فضلك اكتب الاسم ورقم الموبايل (10 أرقام على الأقل) ورأيك.', false); return; }
-          let saved = []; try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (_) { saved = []; }
-          saved.unshift({ name, phone, branch: BRANCH_NAME, rating: selectedRating, text, date: new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: 'short', day: 'numeric' }) });
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved.slice(0, 50))); } catch (_) {}
-          form.reset(); updateStars(5); showMsg('شكراً لك! تم إضافة رأيك بنجاح.', true); renderReviews();
-        });
-        renderReviews();
-      })();
-
-      (function initBokeh() {
-        const canvas = document.getElementById('bokeh-canvas');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        let scrollY = 0, targetScrollY = 0, mouseX = 0, mouseY = 0, w = 0, h = 0;
-        const resize = () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; };
-        resize(); window.addEventListener('resize', resize);
-        window.addEventListener('scroll', () => { targetScrollY = window.scrollY; }, { passive: true });
-        window.addEventListener('mousemove', e => { mouseX = (e.clientX / window.innerWidth - 0.5) * 2; mouseY = (e.clientY / window.innerHeight - 0.5) * 2; }, { passive: true });
-        const particles = Array.from({ length: window.innerWidth < 768 ? 22 : 38 }, () => ({
-          x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight,
-          r: 1.5 + Math.random() * 4.5, vy: -0.15 - Math.random() * 0.25, vx: (Math.random() - 0.5) * 0.18, alpha: 0.08 + Math.random() * 0.22
-        }));
-        function frame() {
-          scrollY += (targetScrollY - scrollY) * 0.06;
-          ctx.clearRect(0, 0, w, h);
-          for (const pt of particles) {
-            pt.y += pt.vy; pt.x += pt.vx + mouseX * 0.08;
-            if (pt.y < -12) pt.y = h + 12; if (pt.x < -12) pt.x = w + 12; if (pt.x > w + 12) pt.x = -12;
-            ctx.beginPath(); ctx.arc(pt.x, (pt.y - scrollY * 0.04) % h, pt.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(125, 211, 252, ${pt.alpha})`; ctx.fill();
-          }
-          requestAnimationFrame(frame);
-        }
-        requestAnimationFrame(frame);
-      })();
-    });
-  </script>
+      </article>
+    </section>
+  </main>
 </body>
 </html>
