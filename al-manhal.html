@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <title>فندق أكوا هاوس — فرع المنهل (مدينة نصر) | دار المياه</title>
-  <meta name="description" content="فندق أكوا هاوس فرع المنهل بمدينة نصر — غرف دابل وتريبل، سويت عادي، سويت VIP، وغرفة تجهيز العروسة." />
+  <title>فندق أكوا هاوس — فرع المنهل | دار المياه</title>
+  <meta name="description" content="فندق أكوا هاوس فرع المنهل — مدينة نصر، الحي الثامن، شارع حسن المأمون بجوار مدرسة المنهل." />
   <link rel="icon" type="image/webp" href="images/logo.webp" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -29,15 +29,17 @@
       position: absolute; inset: 0; margin: auto; width: 280px; height: 190px;
       border-radius: 1.25rem; overflow: hidden; border: 1px solid rgba(56, 189, 248, 0.35);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease; cursor: pointer;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease, filter 0.65s ease;
+      cursor: pointer;
     }
     @media (min-width: 640px) { .coverflow-slide { width: 420px; height: 260px; } }
+    .room-3d-card { transition: transform 0.2s ease-out; transform-style: preserve-3d; }
     .room-3d-img-box { position: relative; cursor: zoom-in; overflow: hidden; background: rgba(6, 24, 38, 0.85); }
     .room-3d-img-box .zoom-hint {
       position: absolute; top: 12px; left: 12px; background: rgba(6, 24, 38, 0.78); color: #7DD3FC;
       padding: 8px; border-radius: 9999px; border: 1px solid rgba(56, 189, 248, 0.4); pointer-events: none;
     }
-    .room-thumb { border: 2px solid transparent; border-radius: 0.75rem; overflow: hidden; background: rgba(6, 24, 38, 0.9); padding: 0; width: fit-content; }
+    .room-thumb { border: 2px solid transparent; border-radius: 0.75rem; overflow: hidden; background: rgba(6, 24, 38, 0.9); padding: 0; width: fit-content; transition: border-color 0.2s ease, transform 0.2s ease; }
     .room-thumb.active { border-color: #38BDF8; transform: scale(1.04); }
     .lang-btn.active { background: #38BDF8; color: #061826; }
   </style>
@@ -51,7 +53,10 @@
 
   <header class="sticky top-0 z-40 backdrop-blur-md bg-petrolDeep/80 border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-      <a href="index.html" class="flex items-center gap-2 text-aquaSoft hover:text-white transition font-semibold text-sm sm:text-base"><i data-lucide="arrow-right" class="w-4 h-4"></i><span data-i18n="home">البوابة الرئيسية</span></a>
+      <a href="index.html" class="flex items-center gap-2 text-aquaSoft hover:text-white transition font-semibold text-sm sm:text-base">
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        <span data-i18n="home">البوابة الرئيسية</span>
+      </a>
       <div class="hidden sm:flex items-center gap-2">
         <img src="images/logo.webp" alt="شعار أكوا هاوس" class="w-8 h-8 object-contain rounded-lg border border-aquaAccent/30 bg-white/5 p-0.5" />
         <span class="font-bold text-white text-sm sm:text-base" data-i18n="nav_title">أكوا هاوس — المنهل</span>
@@ -62,7 +67,10 @@
           <button type="button" onclick="setLang('en')" data-lang="en" class="lang-btn px-2 py-1 rounded-full text-slate-300 hover:text-white transition cursor-pointer">EN</button>
           <button type="button" onclick="setLang('fr')" data-lang="fr" class="lang-btn px-2 py-1 rounded-full text-slate-300 hover:text-white transition cursor-pointer">FR</button>
         </div>
-        <a href="tel:01020984368" class="inline-flex items-center gap-1.5 bg-aquaAccent/15 text-aquaSoft border border-aquaAccent/30 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold"><i data-lucide="phone-call" class="w-3.5 h-3.5"></i><span data-i18n="inquiry">استعلام</span></a>
+        <a href="tel:01020984368" class="inline-flex items-center gap-1.5 bg-aquaAccent/15 text-aquaSoft border border-aquaAccent/30 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
+          <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
+          <span data-i18n="book">حجز</span>
+        </a>
       </div>
     </div>
   </header>
@@ -71,10 +79,10 @@
     <h1 class="text-3xl sm:text-5xl font-extrabold text-white mb-2" data-i18n="hotel_name">فندق أكوا هاوس</h1>
     <div class="flex items-center justify-center gap-3 mb-5">
       <span class="h-px w-10 sm:w-16 bg-gradient-to-l from-aquaAccent to-transparent"></span>
-      <span class="text-aquaSoft text-base sm:text-xl font-semibold" data-i18n="branch_name">فرع المنهل — مدينة نصر</span>
+      <span class="text-aquaSoft text-base sm:text-xl font-semibold" data-i18n="branch_name">فرع المنهل</span>
       <span class="h-px w-10 sm:w-16 bg-gradient-to-r from-aquaAccent to-transparent"></span>
     </div>
-    <p class="text-slate-300 text-sm sm:text-base mb-8" data-i18n="hero_desc">غرف دابل وتريبل، سويت عادي، سويت VIP بحمامين، وغرفة مخصصة لتجهيز العروسة.</p>
+    <p class="text-slate-300 text-sm sm:text-base mb-8" data-i18n="address">مدينة نصر — الحي الثامن — شارع حسن المأمون بجوار مدرسة المنهل.</p>
     <div id="manhalCoverflowWrap" class="relative h-[220px] sm:h-[290px] w-full max-w-4xl mx-auto mb-4">
       <div id="manhalCoverflow" class="coverflow-stage relative w-full h-full">
         <div class="coverflow-slide"><img src="images/manhal/cover-1.jpg" alt="فرع المنهل 1" class="w-full h-full object-cover" /></div>
@@ -89,86 +97,191 @@
   </section>
 
   <section class="py-10 px-4 sm:px-6 max-w-6xl mx-auto space-y-10">
-    <!-- غرفة دابل -->
-    <article class="bg-white/5 border border-white/10 rounded-3xl p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+    <article class="room-3d-card bg-white/5 border border-white/10 rounded-3xl p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
       <div class="lg:col-span-6 space-y-3">
-        <div class="room-3d-img-box rounded-2xl border border-white/10 h-64 flex items-center justify-center"><img id="doubleMain" src="images/manhal/double-1.jpg" alt="غرفة دابل" class="max-w-full max-h-full object-contain transition-opacity duration-200" /></div>
+        <div class="room-3d-img-box rounded-2xl border border-white/10 h-64 flex items-center justify-center"><img id="doubleMainImg" src="images/manhal/double-1.jpg" alt="غرفة دابل - 1" class="max-w-full max-h-full object-contain transition-opacity duration-200" /></div>
         <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="swapRoomImg('doubleMain', this, 'images/manhal/double-1.jpg')" class="room-thumb active"><img src="images/manhal/double-1.jpg" alt="دابل 1" class="h-14 w-auto object-contain block" /></button>
-          <button type="button" onclick="swapRoomImg('doubleMain', this, 'images/manhal/double-2.jpg')" class="room-thumb"><img src="images/manhal/double-2.jpg" alt="دابل 2" class="h-14 w-auto object-contain block" /></button>
-          <button type="button" onclick="swapRoomImg('doubleMain', this, 'images/manhal/double-3.jpg')" class="room-thumb"><img src="images/manhal/double-3.jpg" alt="دابل 3" class="h-14 w-auto object-contain block" /></button>
+          <button type="button" onclick="swapRoomImg('doubleMainImg', this, 'images/manhal/double-1.jpg')" class="room-thumb active"><img src="images/manhal/double-1.jpg" alt="دابل 1" class="h-14 w-auto object-contain block" /></button>
+          <button type="button" onclick="swapRoomImg('doubleMainImg', this, 'images/manhal/double-2.jpg')" class="room-thumb"><img src="images/manhal/double-2.jpg" alt="دابل 2" class="h-14 w-auto object-contain block" /></button>
+          <button type="button" onclick="swapRoomImg('doubleMainImg', this, 'images/manhal/double-3.jpg')" class="room-thumb"><img src="images/manhal/double-3.jpg" alt="دابل 3" class="h-14 w-auto object-contain block" /></button>
         </div>
       </div>
-      <div class="lg:col-span-6 space-y-3"><h3 class="text-2xl font-bold text-white" data-i18n="double_title">غرفة دابل</h3><p class="text-slate-300 text-sm" data-i18n="double_desc">غرفة مزدوجة مريحة ومكيفة ومجهزة بالكامل لإقامة هادئة ومميزة.</p></div>
+      <div class="lg:col-span-6 space-y-3">
+        <span class="inline-block bg-aquaAccent/15 text-aquaSoft text-xs font-bold px-3 py-1 rounded-full border border-aquaAccent/30" data-i18n="cap_double">السعة: 2 فرد فقط</span>
+        <h3 class="text-2xl font-bold text-white" data-i18n="room_double">غرفة دابل</h3>
+        <p class="text-slate-300 text-sm" data-i18n="desc_double">إقامة مريحة لفردين فقط شاملة الإقامة • الاستلام 1:00 م — التسليم 11:00 ص.</p>
+        <div class="grid grid-cols-2 gap-2 pt-2 text-center">
+          <div class="bg-petrolDeep/70 border border-white/10 rounded-xl p-2.5"><p class="text-[11px] text-slate-400" data-i18n="lbl_price_night">السعر / الليلة</p><p class="text-base font-extrabold text-aquaSoft" data-i18n="p_1150">1,150 ج.م</p></div>
+          <div class="bg-petrolDeep/70 border border-white/10 rounded-xl p-2.5"><p class="text-[11px] text-slate-400" data-i18n="lbl_deposit">التأمين</p><p class="text-base font-extrabold text-amber-300" data-i18n="p_500">500 ج.م</p></div>
+        </div>
+      </div>
     </article>
 
-    <!-- غرفة تريبل -->
-    <article class="bg-white/5 border border-white/10 rounded-3xl p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+    <article class="room-3d-card bg-white/5 border border-white/10 rounded-3xl p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
       <div class="lg:col-span-6 space-y-3 lg:order-2">
-        <div class="room-3d-img-box rounded-2xl border border-white/10 h-64 flex items-center justify-center"><img id="tripleMain" src="images/manhal/triple-1.jpg" alt="غرفة تريبل" class="max-w-full max-h-full object-contain transition-opacity duration-200" /></div>
+        <div class="room-3d-img-box rounded-2xl border border-white/10 h-64 flex items-center justify-center"><img id="tripleMainImg" src="images/manhal/triple-1.jpg" alt="غرفة تريبل - 1" class="max-w-full max-h-full object-contain transition-opacity duration-200" /></div>
         <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="swapRoomImg('tripleMain', this, 'images/manhal/triple-1.jpg')" class="room-thumb active"><img src="images/manhal/triple-1.jpg" alt="تريبل 1" class="h-14 w-auto object-contain block" /></button>
-          <button type="button" onclick="swapRoomImg('tripleMain', this, 'images/manhal/triple-2.jpg')" class="room-thumb"><img src="images/manhal/triple-2.jpg" alt="تريبل 2" class="h-14 w-auto object-contain block" /></button>
-          <button type="button" onclick="swapRoomImg('tripleMain', this, 'images/manhal/triple-3.jpeg')" class="room-thumb"><img src="images/manhal/triple-3.jpeg" alt="تريبل 3" class="h-14 w-auto object-contain block" /></button>
+          <button type="button" onclick="swapRoomImg('tripleMainImg', this, 'images/manhal/triple-1.jpg')" class="room-thumb active"><img src="images/manhal/triple-1.jpg" alt="تريبل 1" class="h-14 w-auto object-contain block" /></button>
+          <button type="button" onclick="swapRoomImg('tripleMainImg', this, 'images/manhal/triple-2.jpg')" class="room-thumb"><img src="images/manhal/triple-2.jpg" alt="تريبل 2" class="h-14 w-auto object-contain block" /></button>
+          <button type="button" onclick="swapRoomImg('tripleMainImg', this, 'images/manhal/triple-3.jpeg')" class="room-thumb"><img src="images/manhal/triple-3.jpeg" alt="تريبل 3" class="h-14 w-auto object-contain block" /></button>
         </div>
       </div>
-      <div class="lg:col-span-6 space-y-3 lg:order-1"><h3 class="text-2xl font-bold text-white" data-i18n="triple_title">غرفة تريبل</h3><p class="text-slate-300 text-sm" data-i18n="triple_desc">غرفة ثلاثية بمساحة مناسبة للأصدقاء أو العائلات الصغيرة، مجهزة بجميع المستلزمات.</p></div>
+      <div class="lg:col-span-6 space-y-3 lg:order-1">
+        <span class="inline-block bg-aquaAccent/15 text-aquaSoft text-xs font-bold px-3 py-1 rounded-full border border-aquaAccent/30" data-i18n="cap_triple">السعة: 3 أفراد فقط</span>
+        <h3 class="text-2xl font-bold text-white" data-i18n="room_triple">غرفة تريبل</h3>
+        <p class="text-slate-300 text-sm" data-i18n="desc_triple">إقامة لثلاثة أفراد فقط شاملة الإقامة • الاستلام 1:00 م — التسليم 11:00 ص.</p>
+        <div class="grid grid-cols-2 gap-2 pt-2 text-center">
+          <div class="bg-petrolDeep/70 border border-white/10 rounded-xl p-2.5"><p class="text-[11px] text-slate-400" data-i18n="lbl_price_night">السعر / الليلة</p><p class="text-base font-extrabold text-aquaSoft" data-i18n="p_1250">1,250 ج.م</p></div>
+          <div class="bg-petrolDeep/70 border border-white/10 rounded-xl p-2.5"><p class="text-[11px] text-slate-400" data-i18n="lbl_deposit">التأمين</p><p class="text-base font-extrabold text-amber-300" data-i18n="p_500">500 ج.م</p></div>
+        </div>
+      </div>
     </article>
 
-    <!-- سويت عادي -->
-    <article class="bg-white/5 border border-white/10 rounded-3xl p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+    <article class="room-3d-card bg-white/5 border border-white/10 rounded-3xl p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
       <div class="lg:col-span-6 space-y-3">
-        <div class="room-3d-img-box rounded-2xl border border-white/10 h-64 flex items-center justify-center"><img id="suiteMain" src="images/manhal/suite-1.jpg" alt="سويت عادي" class="max-w-full max-h-full object-contain transition-opacity duration-200" /></div>
+        <div class="room-3d-img-box rounded-2xl border border-white/10 h-64 flex items-center justify-center"><img id="suiteMainImg" src="images/manhal/suite-1.jpg" alt="سويت عادي - 1" class="max-w-full max-h-full object-contain transition-opacity duration-200" /></div>
         <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="swapRoomImg('suiteMain', this, 'images/manhal/suite-1.jpg')" class="room-thumb active"><img src="images/manhal/suite-1.jpg" alt="سويت 1" class="h-14 w-auto object-contain block" /></button>
-          <button type="button" onclick="swapRoomImg('suiteMain', this, 'images/manhal/suite-2.jpg')" class="room-thumb"><img src="images/manhal/suite-2.jpg" alt="سويت 2" class="h-14 w-auto object-contain block" /></button>
-          <button type="button" onclick="swapRoomImg('suiteMain', this, 'images/manhal/suite-3.jpg')" class="room-thumb"><img src="images/manhal/suite-3.jpg" alt="سويت 3" class="h-14 w-auto object-contain block" /></button>
-          <button type="button" onclick="swapRoomImg('suiteMain', this, 'images/manhal/suite-4.jpeg')" class="room-thumb"><img src="images/manhal/suite-4.jpeg" alt="سويت 4" class="h-14 w-auto object-contain block" /></button>
+          <button type="button" onclick="swapRoomImg('suiteMainImg', this, 'images/manhal/suite-1.jpg')" class="room-thumb active"><img src="images/manhal/suite-1.jpg" alt="سويت 1" class="h-14 w-auto object-contain block" /></button>
+          <button type="button" onclick="swapRoomImg('suiteMainImg', this, 'images/manhal/suite-2.jpg')" class="room-thumb"><img src="images/manhal/suite-2.jpg" alt="سويت 2" class="h-14 w-auto object-contain block" /></button>
+          <button type="button" onclick="swapRoomImg('suiteMainImg', this, 'images/manhal/suite-3.jpg')" class="room-thumb"><img src="images/manhal/suite-3.jpg" alt="سويت 3" class="h-14 w-auto object-contain block" /></button>
+          <button type="button" onclick="swapRoomImg('suiteMainImg', this, 'images/manhal/suite-4.jpeg')" class="room-thumb"><img src="images/manhal/suite-4.jpeg" alt="سويت 4" class="h-14 w-auto object-contain block" /></button>
         </div>
       </div>
-      <div class="lg:col-span-6 space-y-3"><h3 class="text-2xl font-bold text-white" data-i18n="suite_title">سويت عادي</h3><p class="text-slate-300 text-sm" data-i18n="suite_desc">جناح فندقي واسع ومريح يوفر خصوصية عالية وخدمة متميزة طوال فترة الإقامة.</p></div>
+      <div class="lg:col-span-6 space-y-3">
+        <span class="inline-block bg-aquaAccent/15 text-aquaSoft text-xs font-bold px-3 py-1 rounded-full border border-aquaAccent/30" data-i18n="cap_suite">السعة: 4 أفراد أياً كان</span>
+        <h3 class="text-2xl font-bold text-white" data-i18n="room_suite">سويت عادي</h3>
+        <p class="text-slate-300 text-sm" data-i18n="desc_suite">مساحة أوسع حتى 4 أفراد أياً كان شاملة الإقامة • الاستلام 1:00 م — التسليم 11:00 ص.</p>
+        <div class="grid grid-cols-2 gap-2 pt-2 text-center">
+          <div class="bg-petrolDeep/70 border border-white/10 rounded-xl p-2.5"><p class="text-[11px] text-slate-400" data-i18n="lbl_price_night">السعر / الليلة</p><p class="text-base font-extrabold text-aquaSoft" data-i18n="p_1600">1,600 ج.م</p></div>
+          <div class="bg-petrolDeep/70 border border-white/10 rounded-xl p-2.5"><p class="text-[11px] text-slate-400" data-i18n="lbl_deposit">التأمين</p><p class="text-base font-extrabold text-amber-300" data-i18n="p_500">500 ج.م</p></div>
+        </div>
+      </div>
     </article>
 
-    <!-- سويت VIP -->
-    <article class="bg-white/5 border border-white/10 rounded-3xl p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+    <article class="room-3d-card bg-white/5 border border-white/10 rounded-3xl p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
       <div class="lg:col-span-6 space-y-3 lg:order-2">
-        <div class="room-3d-img-box rounded-2xl border border-white/10 h-64 flex items-center justify-center"><img id="vipMain" src="images/manhal/vip-1.jpg" alt="سويت VIP" class="max-w-full max-h-full object-contain transition-opacity duration-200" /></div>
+        <div class="room-3d-img-box rounded-2xl border border-white/10 h-64 flex items-center justify-center"><img id="vipMainImg" src="images/manhal/vip-1.jpg" alt="سويت VIP - 1" class="max-w-full max-h-full object-contain transition-opacity duration-200" /></div>
         <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="swapRoomImg('vipMain', this, 'images/manhal/vip-1.jpg')" class="room-thumb active"><img src="images/manhal/vip-1.jpg" alt="VIP 1" class="h-14 w-auto object-contain block" /></button>
-          <button type="button" onclick="swapRoomImg('vipMain', this, 'images/manhal/vip-2.jpg')" class="room-thumb"><img src="images/manhal/vip-2.jpg" alt="VIP 2" class="h-14 w-auto object-contain block" /></button>
-          <button type="button" onclick="swapRoomImg('vipMain', this, 'images/manhal/vip-3.jpg')" class="room-thumb"><img src="images/manhal/vip-3.jpg" alt="VIP 3" class="h-14 w-auto object-contain block" /></button>
-          <button type="button" onclick="swapRoomImg('vipMain', this, 'images/manhal/vip-4.jpeg')" class="room-thumb"><img src="images/manhal/vip-4.jpeg" alt="VIP 4" class="h-14 w-auto object-contain block" /></button>
+          <button type="button" onclick="swapRoomImg('vipMainImg', this, 'images/manhal/vip-1.jpg')" class="room-thumb active"><img src="images/manhal/vip-1.jpg" alt="VIP 1" class="h-14 w-auto object-contain block" /></button>
+          <button type="button" onclick="swapRoomImg('vipMainImg', this, 'images/manhal/vip-2.JPG')" class="room-thumb"><img src="images/manhal/vip-2.JPG" alt="VIP 2" class="h-14 w-auto object-contain block" /></button>
+          <button type="button" onclick="swapRoomImg('vipMainImg', this, 'images/manhal/vip-3.jpg')" class="room-thumb"><img src="images/manhal/vip-3.jpg" alt="VIP 3" class="h-14 w-auto object-contain block" /></button>
+          <button type="button" onclick="swapRoomImg('vipMainImg', this, 'images/manhal/vip-4.jpeg')" class="room-thumb"><img src="images/manhal/vip-4.jpeg" alt="VIP 4" class="h-14 w-auto object-contain block" /></button>
         </div>
       </div>
-      <div class="lg:col-span-6 space-y-3 lg:order-1"><span class="inline-block bg-amber-500/15 text-amber-300 text-xs font-bold px-3 py-1 rounded-full border border-amber-400/30">VIP</span><h3 class="text-2xl font-bold text-white" data-i18n="vip_title">سويت VIP</h3><p class="text-slate-300 text-sm" data-i18n="vip_desc">جناح فاخر بمساحة واسعة يضم حمامين وأعلى مستوى من التجهيزات والراحة.</p></div>
+      <div class="lg:col-span-6 space-y-3 lg:order-1">
+        <span class="inline-block bg-aquaAccent/15 text-aquaSoft text-xs font-bold px-3 py-1 rounded-full border border-aquaAccent/30" data-i18n="cap_vip">السعة: 4 أفراد أياً كان (حمامين)</span>
+        <h3 class="text-2xl font-bold text-white" data-i18n="room_vip">سويت VIP (حمامين)</h3>
+        <p class="text-slate-300 text-sm" data-i18n="desc_vip">جناح مميز حتى 4 أفراد أياً كان ويتميز بوجود حمامين • الاستلام 1:00 م — التسليم 11:00 ص.</p>
+        <div class="grid grid-cols-2 gap-2 pt-2 text-center">
+          <div class="bg-petrolDeep/70 border border-white/10 rounded-xl p-2.5"><p class="text-[11px] text-slate-400" data-i18n="lbl_price_night">السعر / الليلة</p><p class="text-base font-extrabold text-aquaSoft" data-i18n="p_1800">1,800 ج.م</p></div>
+          <div class="bg-petrolDeep/70 border border-white/10 rounded-xl p-2.5"><p class="text-[11px] text-slate-400" data-i18n="lbl_deposit">التأمين</p><p class="text-base font-extrabold text-amber-300" data-i18n="p_500">500 ج.م</p></div>
+        </div>
+      </div>
     </article>
 
-    <!-- غرفة تجهيز العروسة -->
-    <article class="bg-white/5 border border-white/10 rounded-3xl p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+    <article class="room-3d-card bg-white/5 border border-white/10 rounded-3xl p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
       <div class="lg:col-span-6 space-y-3">
-        <div class="room-3d-img-box rounded-2xl border border-white/10 h-64 flex items-center justify-center"><img id="brideMain" src="images/manhal/bride-1.jpg" alt="غرفة تجهيز العروسة" class="max-w-full max-h-full object-contain transition-opacity duration-200" /></div>
+        <div class="room-3d-img-box rounded-2xl border border-white/10 h-64 flex items-center justify-center"><img id="brideMainImg" src="images/manhal/bride-1.jpg" alt="غرفة تجهيز العروسة - 1" class="max-w-full max-h-full object-contain transition-opacity duration-200" /></div>
         <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="swapRoomImg('brideMain', this, 'images/manhal/bride-1.jpg')" class="room-thumb active"><img src="images/manhal/bride-1.jpg" alt="عروسة 1" class="h-14 w-auto object-contain block" /></button>
-          <button type="button" onclick="swapRoomImg('brideMain', this, 'images/manhal/bride-2.jpg')" class="room-thumb"><img src="images/manhal/bride-2.jpg" alt="عروسة 2" class="h-14 w-auto object-contain block" /></button>
-          <button type="button" onclick="swapRoomImg('brideMain', this, 'images/manhal/bride-3.jpg')" class="room-thumb"><img src="images/manhal/bride-3.jpg" alt="عروسة 3" class="h-14 w-auto object-contain block" /></button>
-          <button type="button" onclick="swapRoomImg('brideMain', this, 'images/manhal/bride-4.jpg')" class="room-thumb"><img src="images/manhal/bride-4.jpg" alt="عروسة 4" class="h-14 w-auto object-contain block" /></button>
-          <button type="button" onclick="swapRoomImg('brideMain', this, 'images/manhal/bride-5.jpg')" class="room-thumb"><img src="images/manhal/bride-5.jpg" alt="عروسة 5" class="h-14 w-auto object-contain block" /></button>
+          <button type="button" onclick="swapRoomImg('brideMainImg', this, 'images/manhal/bride-1.jpg')" class="room-thumb active"><img src="images/manhal/bride-1.jpg" alt="تجهيز 1" class="h-14 w-auto object-contain block" /></button>
+          <button type="button" onclick="swapRoomImg('brideMainImg', this, 'images/manhal/bride-2.jpg')" class="room-thumb"><img src="images/manhal/bride-2.jpg" alt="تجهيز 2" class="h-14 w-auto object-contain block" /></button>
+          <button type="button" onclick="swapRoomImg('brideMainImg', this, 'images/manhal/bride-3.jpg')" class="room-thumb"><img src="images/manhal/bride-3.jpg" alt="تجهيز 3" class="h-14 w-auto object-contain block" /></button>
+          <button type="button" onclick="swapRoomImg('brideMainImg', this, 'images/manhal/bride-4.jpg')" class="room-thumb"><img src="images/manhal/bride-4.jpg" alt="تجهيز 4" class="h-14 w-auto object-contain block" /></button>
+          <button type="button" onclick="swapRoomImg('brideMainImg', this, 'images/manhal/bride-5.jpg')" class="room-thumb"><img src="images/manhal/bride-5.jpg" alt="تجهيز 5" class="h-14 w-auto object-contain block" /></button>
         </div>
       </div>
-      <div class="lg:col-span-6 space-y-3"><h3 class="text-2xl font-bold text-white" data-i18n="bride_title">غرفة تجهيز العروسة</h3><p class="text-slate-300 text-sm" data-i18n="bride_desc">غرفة مجهزة خصيصاً بإضاءة ومرايا ومساحة مثالية لتجهيز العروسة وجلسات التصوير.</p></div>
+      <div class="lg:col-span-6 space-y-3">
+        <span class="inline-block bg-amber-500/15 text-amber-300 text-xs font-bold px-3 py-1 rounded-full border border-amber-400/30" data-i18n="badge_bride">تجهيز عروسة</span>
+        <h3 class="text-2xl font-bold text-white" data-i18n="room_bride">غرفة الزفاف (تجهيز العروسة)</h3>
+        <p class="text-slate-300 text-sm" data-i18n="desc_bride">مخصصة لتجهيز العروسة والتصوير مع إمكانية دخول الميكب آرتيست والفوتوغرافر وأي عدد بدون رسوم • الاستلام 10:00 ص — التسليم آخر اليوم بعد الفرح • ممنوع اللزق على الحوائط.</p>
+        <div class="grid grid-cols-2 gap-2 pt-2 text-center">
+          <div class="bg-petrolDeep/70 border border-white/10 rounded-xl p-2.5"><p class="text-[11px] text-slate-400" data-i18n="lbl_price">السعر</p><p class="text-base font-extrabold text-aquaSoft" data-i18n="p_3000">3,000 ج.م</p></div>
+          <div class="bg-petrolDeep/70 border border-white/10 rounded-xl p-2.5"><p class="text-[11px] text-slate-400" data-i18n="lbl_deposit">التأمين</p><p class="text-base font-extrabold text-amber-300" data-i18n="p_1000">1,000 ج.م</p></div>
+        </div>
+      </div>
     </article>
   </section>
 
-  <section class="py-10 px-4 sm:px-6 max-w-5xl mx-auto">
-    <h2 class="text-2xl font-bold text-white text-center mb-6" data-i18n="rules_title">تعليمات وسياسات فرع المنهل</h2>
+  <section id="prices" class="py-10 px-4 sm:px-6 max-w-5xl mx-auto">
+    <div class="bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-8 backdrop-blur-sm shadow-xl">
+      <div class="text-center mb-6">
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2" data-i18n="prices_title">جدول الأسعار</h2>
+        <p class="text-slate-400 text-sm" data-i18n="prices_sub">الأسعار شاملة الإقامة فقط</p>
+      </div>
+      <div class="overflow-x-auto rounded-2xl border border-white/10">
+        <table class="w-full text-right text-sm min-w-[460px]">
+          <thead class="bg-petrolDeep/90 text-aquaSoft">
+            <tr><th class="p-3.5 font-bold" data-i18n="th_type">النوع</th><th class="p-3.5 font-bold" data-i18n="th_cap">السعة / المدة</th><th class="p-3.5 font-bold" data-i18n="lbl_price">السعر</th><th class="p-3.5 font-bold" data-i18n="lbl_deposit">التأمين</th></tr>
+          </thead>
+          <tbody class="divide-y divide-white/10">
+            <tr class="hover:bg-white/5 transition"><td class="p-3.5 font-bold text-white" data-i18n="room_double">غرفة دابل</td><td class="p-3.5 text-slate-300" data-i18n="td_cap_2">2 فرد فقط</td><td class="p-3.5 font-bold text-aquaSoft" data-i18n="p_1150">1,150 ج.م</td><td class="p-3.5 text-amber-300" data-i18n="p_500">500 ج.م</td></tr>
+            <tr class="hover:bg-white/5 transition"><td class="p-3.5 font-bold text-white" data-i18n="room_triple">غرفة تريبل</td><td class="p-3.5 text-slate-300" data-i18n="td_cap_3">3 أفراد فقط</td><td class="p-3.5 font-bold text-aquaSoft" data-i18n="p_1250">1,250 ج.م</td><td class="p-3.5 text-amber-300" data-i18n="p_500">500 ج.م</td></tr>
+            <tr class="hover:bg-white/5 transition"><td class="p-3.5 font-bold text-white" data-i18n="room_suite">سويت عادي</td><td class="p-3.5 text-slate-300" data-i18n="td_cap_4">4 أفراد أياً كان</td><td class="p-3.5 font-bold text-aquaSoft" data-i18n="p_1600">1,600 ج.م</td><td class="p-3.5 text-amber-300" data-i18n="p_500">500 ج.م</td></tr>
+            <tr class="hover:bg-white/5 transition"><td class="p-3.5 font-bold text-white" data-i18n="room_vip">سويت VIP (حمامين)</td><td class="p-3.5 text-slate-300" data-i18n="td_cap_4">4 أفراد أياً كان</td><td class="p-3.5 font-bold text-aquaSoft" data-i18n="p_1800">1,800 ج.م</td><td class="p-3.5 text-amber-300" data-i18n="p_500">500 ج.م</td></tr>
+            <tr class="hover:bg-white/5 transition"><td class="p-3.5 font-bold text-white" data-i18n="room_bride_short">غرفة الزفاف</td><td class="p-3.5 text-slate-300" data-i18n="badge_bride">تجهيز عروسة</td><td class="p-3.5 font-bold text-aquaSoft" data-i18n="p_3000">3,000 ج.م</td><td class="p-3.5 text-amber-300" data-i18n="p_1000">1,000 ج.م</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10 px-4 sm:px-6 max-w-4xl mx-auto">
+    <div class="bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-8 backdrop-blur-sm shadow-xl">
+      <div class="flex items-center gap-3 mb-6"><i data-lucide="calculator" class="w-6 h-6 text-aquaAccent"></i><h2 class="text-xl sm:text-2xl font-bold text-white" data-i18n="calc_title">حاسبة تكلفة الإقامة التقديرية</h2></div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+        <div>
+          <label for="manhalUnitSelect" class="block text-sm text-slate-300 mb-2" data-i18n="lbl_unit_type">نوع الوحدة</label>
+          <select id="manhalUnitSelect" onchange="calculateManhalStay()" class="w-full bg-petrolDeep border border-white/15 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-aquaAccent">
+            <option value="1150" data-deposit="500" data-i18n="opt_double">غرفة دابل (1,150 ج.م / ليلة)</option>
+            <option value="1250" data-deposit="500" data-i18n="opt_triple">غرفة تريبل (1,250 ج.م / ليلة)</option>
+            <option value="1600" data-deposit="500" data-i18n="opt_suite">سويت عادي (1,600 ج.م / ليلة)</option>
+            <option value="1800" data-deposit="500" data-i18n="opt_vip">سويت VIP حمامين (1,800 ج.م / ليلة)</option>
+            <option value="3000" data-deposit="1000" data-i18n="opt_bride">غرفة الزفاف (3,000 ج.م)</option>
+          </select>
+        </div>
+        <div>
+          <label for="manhalNights" class="block text-sm text-slate-300 mb-2" data-i18n="lbl_nights">عدد الليالي</label>
+          <input id="manhalNights" type="number" min="1" max="30" value="1" oninput="calculateManhalStay()" class="w-full bg-petrolDeep border border-white/15 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-aquaAccent" />
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+        <div class="bg-petrolDeep/80 rounded-2xl p-4 border border-white/10"><p class="text-xs text-slate-400 mb-1" data-i18n="lbl_stay">الإقامة</p><p id="manhalSubtotal" class="text-lg font-bold text-white">1,150 ج.م</p></div>
+        <div class="bg-petrolDeep/80 rounded-2xl p-4 border border-white/10"><p class="text-xs text-slate-400 mb-1" data-i18n="lbl_deposit_ref">التأمين المسترد</p><p id="manhalDeposit" class="text-lg font-bold text-amber-300">500 ج.م</p></div>
+        <div class="bg-aquaAccent/15 rounded-2xl p-4 border border-aquaAccent/40"><p class="text-xs text-aquaSoft mb-1" data-i18n="lbl_total_checkin">الإجمالي عند الدخول</p><p id="manhalTotal" class="text-lg font-extrabold text-white">1,650 ج.م</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cancellation" class="py-10 px-4 sm:px-6 max-w-5xl mx-auto">
+    <div class="bg-amber-500/10 border border-amber-400/35 rounded-3xl p-6 sm:p-8 backdrop-blur-sm shadow-xl">
+      <div class="text-center mb-6">
+        <span class="inline-flex items-center gap-2 bg-amber-500/20 text-amber-200 border border-amber-400/35 px-4 py-1 rounded-full text-xs font-bold mb-3"><i data-lucide="alert-triangle" class="w-4 h-4"></i><span data-i18n="cancel_badge">تعليمات مستديمة وقواعد ثابتة</span></span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white" data-i18n="cancel_title">في حالة إلغاء الحجز</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-center">
+        <div class="bg-petrolDeep/80 border border-rose-400/35 rounded-2xl p-5 space-y-1.5"><p class="text-sm font-bold text-white" data-i18n="cancel_same">في نفس اليوم</p><p class="text-xl font-extrabold text-rose-300">50%</p><p class="text-xs text-slate-300" data-i18n="cancel_same_desc">خصم 50% من قيمة الليلة</p></div>
+        <div class="bg-petrolDeep/80 border border-amber-400/35 rounded-2xl p-5 space-y-1.5"><p class="text-sm font-bold text-white" data-i18n="cancel_48">قبلها بـ 24 أو 48 ساعة</p><p class="text-xl font-extrabold text-amber-300">25%</p><p class="text-xs text-slate-300" data-i18n="cancel_48_desc">خصم 25% من قيمة الليلة</p></div>
+        <div class="bg-petrolDeep/80 border border-sky-400/35 rounded-2xl p-5 space-y-1.5"><p class="text-sm font-bold text-white" data-i18n="cancel_5d">قبلها من 3 لـ 5 أيام</p><p class="text-xl font-extrabold text-sky-300">15%</p><p class="text-xs text-slate-300" data-i18n="cancel_5d_desc">خصم 15% من قيمة التأمين</p></div>
+        <div class="bg-petrolDeep/80 border border-emerald-400/35 rounded-2xl p-5 space-y-1.5"><p class="text-sm font-bold text-white" data-i18n="cancel_week">قبلها بأسبوع</p><p class="text-xl font-extrabold text-emerald-300">10%</p><p class="text-xs text-slate-300" data-i18n="cancel_week_desc">خصم 10% من قيمة التأمين</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rules" class="py-10 px-4 sm:px-6 max-w-5xl mx-auto">
+    <h2 class="text-2xl sm:text-3xl font-bold text-white text-center mb-6" data-i18n="rules_title">مواعيد الاستلام والتسليم وشروط التسكين</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <div class="bg-white/5 border border-white/10 rounded-2xl p-4"><h3 class="font-bold text-white mb-1" data-i18n="rule1_t">الحجز للمصريين فقط</h3><p class="text-slate-300 text-sm" data-i18n="rule1_d">الإقامة والحجز متاحان للمصريين فقط.</p></div>
-      <div class="bg-white/5 border border-white/10 rounded-2xl p-4"><h3 class="font-bold text-white mb-1" data-i18n="rule2_t">إثبات الهوية الرسمي</h3><p class="text-slate-300 text-sm" data-i18n="rule2_d">إحضار بطاقة الرقم القومي السارية عند تسجيل الدخول.</p></div>
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-5 flex gap-3"><i data-lucide="clock" class="w-5 h-5 text-aquaAccent shrink-0 mt-0.5"></i><div><h3 class="font-bold text-white mb-1" data-i18n="rule1_t">مواعيد الغرف والسويت</h3><p class="text-slate-300 text-sm" data-i18n="rule1_d">الاستلام 1:00 بعد الظهر والتسليم 11:00 صباحاً.</p></div></div>
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-5 flex gap-3"><i data-lucide="sparkles" class="w-5 h-5 text-amber-300 shrink-0 mt-0.5"></i><div><h3 class="font-bold text-white mb-1" data-i18n="rule2_t">مواعيد غرفة الزفاف</h3><p class="text-slate-300 text-sm" data-i18n="rule2_d">الاستلام 10:00 صباحاً والتسليم آخر اليوم بعد الفرح؛ متاح ميكب آرتيست وفوتوغرافر وأي عدد بدون رسوم؛ ممنوع اللزق على الحوائط.</p></div></div>
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-5 flex gap-3"><i data-lucide="id-card" class="w-5 h-5 text-aquaAccent shrink-0 mt-0.5"></i><div><h3 class="font-bold text-white mb-1" data-i18n="rule3_t">إثبات الشخصية</h3><p class="text-slate-300 text-sm" data-i18n="rule3_d">إحضار بطاقات الرقم القومي لجميع الأفراد.</p></div></div>
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-5 flex gap-3"><i data-lucide="heart-handshake" class="w-5 h-5 text-aquaAccent shrink-0 mt-0.5"></i><div><h3 class="font-bold text-white mb-1" data-i18n="rule4_t">إسكان المتزوجين</h3><p class="text-slate-300 text-sm" data-i18n="rule4_d">يشترط تدوين اسم الزوج في بطاقة الزوجة (ممنوع قسيمة الزواج وحدها).</p></div></div>
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-5 md:col-span-2 flex gap-3"><i data-lucide="phone-call" class="w-5 h-5 text-aquaAccent shrink-0 mt-0.5"></i><div><h3 class="font-bold text-white mb-1" data-i18n="rule5_t">الحجز والاستفسار</h3><p class="text-slate-300 text-sm" data-i18n="rule5_d">اتصال هاتفي فقط (لا يوجد حجز عبر الموقع أو واتساب).</p></div></div>
     </div>
   </section>
 
   <section class="py-8 px-4 text-center flex flex-wrap items-center justify-center gap-4">
-    <a href="tel:01020984368" class="inline-flex items-center gap-2 bg-aquaAccent hover:bg-sky-300 text-petrolDeep font-bold px-6 py-3 rounded-full transition"><i data-lucide="phone-call" class="w-5 h-5"></i><span>01020984368</span></a>
+    <a href="tel:01020984368" class="inline-flex items-center gap-2 bg-aquaAccent hover:bg-sky-300 text-petrolDeep font-bold px-6 py-3 rounded-full transition"><i data-lucide="smartphone" class="w-5 h-5"></i><span dir="ltr">01020984368</span></a>
+    <a href="tel:0224719447" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-bold px-6 py-3 rounded-full border border-white/20 transition"><i data-lucide="phone" class="w-5 h-5 text-aquaAccent"></i><span dir="ltr">0224719447</span></a>
+    <a href="https://maps.app.goo.gl/h54i8ytLw2qXk4Mp7" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-bold px-6 py-3 rounded-full border border-white/20 transition"><i data-lucide="map-pin" class="w-5 h-5 text-aquaAccent"></i><span data-i18n="map_btn">الموقع على خرائط جوجل</span></a>
   </section>
 
   <section id="reviews" class="py-12 px-4 sm:px-6 max-w-4xl mx-auto">
@@ -201,30 +314,51 @@
     </div>
   </section>
 
-  <footer class="border-t border-white/10 py-6 text-center text-slate-400 text-xs mt-8" data-i18n="footer_text">© 2026 مجمع فنادق أكوا هاوس — فرع المنهل (مدينة نصر)</footer>
+  <footer class="border-t border-white/10 py-6 text-center text-slate-400 text-xs mt-8" data-i18n="footer_text">© 2026 مجمع فنادق أكوا هاوس — فرع المنهل</footer>
 
-  <div id="imgLightbox" onclick="closeLightbox(event)" class="hidden fixed inset-0 z-50 bg-black/90 items-center justify-center p-4">
+  <div id="imgLightbox" onclick="closeLightbox(event)" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm items-center justify-center p-4">
     <button type="button" onclick="closeLightbox()" class="absolute top-5 left-5 bg-white/10 text-white p-2.5 rounded-full cursor-pointer"><i data-lucide="x" class="w-6 h-6"></i></button>
     <div class="max-w-4xl max-h-[85vh] flex flex-col items-center gap-3">
       <img id="lightboxImg" src="" alt="" class="max-w-full max-h-[75vh] object-contain rounded-xl border border-white/15" />
-      <p id="lightboxCaption" class="text-slate-200 text-sm"></p>
+      <p id="lightboxCaption" class="text-slate-200 text-sm text-center"></p>
     </div>
   </div>
 
   <script>
     const I18N = {
       ar: {
-        home: 'البوابة الرئيسية', nav_title: 'أكوا هاوس — المنهل', inquiry: 'استعلام',
-        hotel_name: 'فندق أكوا هاوس', branch_name: 'فرع المنهل — مدينة نصر',
-        hero_desc: 'غرف دابل وتريبل، سويت عادي، سويت VIP بحمامين، وغرفة مخصصة لتجهيز العروسة.',
-        double_title: 'غرفة دابل', double_desc: 'غرفة مزدوجة مريحة ومكيفة ومجهزة بالكامل لإقامة هادئة ومميزة.',
-        triple_title: 'غرفة تريبل', triple_desc: 'غرفة ثلاثية بمساحة مناسبة للأصدقاء أو العائلات الصغيرة، مجهزة بجميع المستلزمات.',
-        suite_title: 'سويت عادي', suite_desc: 'جناح فندقي واسع ومريح يوفر خصوصية عالية وخدمة متميزة طوال فترة الإقامة.',
-        vip_title: 'سويت VIP', vip_desc: 'جناح فاخر بمساحة واسعة يضم حمامين وأعلى مستوى من التجهيزات والراحة.',
-        bride_title: 'غرفة تجهيز العروسة', bride_desc: 'غرفة مجهزة خصيصاً بإضاءة ومرايا ومساحة مثالية لتجهيز العروسة وجلسات التصوير.',
-        rules_title: 'تعليمات وسياسات فرع المنهل',
-        rule1_t: 'الحجز للمصريين فقط', rule1_d: 'الإقامة والحجز متاحان للمصريين فقط.',
-        rule2_t: 'إثبات الهوية الرسمي', rule2_d: 'إحضار بطاقة الرقم القومي السارية عند تسجيل الدخول.',
+        home: 'البوابة الرئيسية', nav_title: 'أكوا هاوس — المنهل', book: 'حجز',
+        hotel_name: 'فندق أكوا هاوس', branch_name: 'فرع المنهل',
+        address: 'مدينة نصر — الحي الثامن — شارع حسن المأمون بجوار مدرسة المنهل.',
+        cap_double: 'السعة: 2 فرد فقط', room_double: 'غرفة دابل',
+        desc_double: 'إقامة مريحة لفردين فقط شاملة الإقامة • الاستلام 1:00 م — التسليم 11:00 ص.',
+        cap_triple: 'السعة: 3 أفراد فقط', room_triple: 'غرفة تريبل',
+        desc_triple: 'إقامة لثلاثة أفراد فقط شاملة الإقامة • الاستلام 1:00 م — التسليم 11:00 ص.',
+        cap_suite: 'السعة: 4 أفراد أياً كان', room_suite: 'سويت عادي',
+        desc_suite: 'مساحة أوسع حتى 4 أفراد أياً كان شاملة الإقامة • الاستلام 1:00 م — التسليم 11:00 ص.',
+        cap_vip: 'السعة: 4 أفراد أياً كان (حمامين)', room_vip: 'سويت VIP (حمامين)',
+        desc_vip: 'جناح مميز حتى 4 أفراد أياً كان ويتميز بوجود حمامين • الاستلام 1:00 م — التسليم 11:00 ص.',
+        badge_bride: 'تجهيز عروسة', room_bride: 'غرفة الزفاف (تجهيز العروسة)', room_bride_short: 'غرفة الزفاف',
+        desc_bride: 'مخصصة لتجهيز العروسة والتصوير مع إمكانية دخول الميكب آرتيست والفوتوغرافر وأي عدد بدون رسوم • الاستلام 10:00 ص — التسليم آخر اليوم بعد الفرح • ممنوع اللزق على الحوائط.',
+        lbl_price_night: 'السعر / الليلة', lbl_price: 'السعر', lbl_deposit: 'التأمين', lbl_deposit_ref: 'التأمين المسترد', lbl_stay: 'الإقامة',
+        currency: 'ج.م', p_500: '500 ج.م', p_1000: '1,000 ج.م', p_1150: '1,150 ج.م', p_1250: '1,250 ج.م', p_1600: '1,600 ج.م', p_1800: '1,800 ج.م', p_3000: '3,000 ج.م',
+        prices_title: 'جدول الأسعار', prices_sub: 'الأسعار شاملة الإقامة فقط',
+        th_type: 'النوع', th_cap: 'السعة / المدة', td_cap_2: '2 فرد فقط', td_cap_3: '3 أفراد فقط', td_cap_4: '4 أفراد أياً كان',
+        calc_title: 'حاسبة تكلفة الإقامة التقديرية', lbl_unit_type: 'نوع الوحدة', lbl_nights: 'عدد الليالي', lbl_total_checkin: 'الإجمالي عند الدخول',
+        opt_double: 'غرفة دابل (1,150 ج.م / ليلة)', opt_triple: 'غرفة تريبل (1,250 ج.م / ليلة)',
+        opt_suite: 'سويت عادي (1,600 ج.م / ليلة)', opt_vip: 'سويت VIP حمامين (1,800 ج.م / ليلة)', opt_bride: 'غرفة الزفاف (3,000 ج.م)',
+        cancel_badge: 'تعليمات مستديمة وقواعد ثابتة', cancel_title: 'في حالة إلغاء الحجز',
+        cancel_same: 'في نفس اليوم', cancel_same_desc: 'خصم 50% من قيمة الليلة',
+        cancel_48: 'قبلها بـ 24 أو 48 ساعة', cancel_48_desc: 'خصم 25% من قيمة الليلة',
+        cancel_5d: 'قبلها من 3 لـ 5 أيام', cancel_5d_desc: 'خصم 15% من قيمة التأمين',
+        cancel_week: 'قبلها بأسبوع', cancel_week_desc: 'خصم 10% من قيمة التأمين',
+        rules_title: 'مواعيد الاستلام والتسليم وشروط التسكين',
+        rule1_t: 'مواعيد الغرف والسويت', rule1_d: 'الاستلام 1:00 بعد الظهر والتسليم 11:00 صباحاً.',
+        rule2_t: 'مواعيد غرفة الزفاف', rule2_d: 'الاستلام 10:00 صباحاً والتسليم آخر اليوم بعد الفرح؛ متاح ميكب آرتيست وفوتوغرافر وأي عدد بدون رسوم؛ ممنوع اللزق على الحوائط.',
+        rule3_t: 'إثبات الشخصية', rule3_d: 'إحضار بطاقات الرقم القومي لجميع الأفراد.',
+        rule4_t: 'إسكان المتزوجين', rule4_d: 'يشترط تدوين اسم الزوج في بطاقة الزوجة (ممنوع قسيمة الزواج وحدها).',
+        rule5_t: 'الحجز والاستفسار', rule5_d: 'اتصال هاتفي فقط (لا يوجد حجز عبر الموقع أو واتساب).',
+        map_btn: 'الموقع على خرائط جوجل',
         reviews_badge: 'آراء النزلاء', reviews_title: 'شاركنا رأيك وتجربتك',
         reviews_sub: 'لإضافة تقييمك، يرجى كتابة الاسم ورقم الموبايل أولاً ثم كتابة رأيك.',
         lbl_name: 'الاسم بالكامل', ph_name: 'مثال: أحمد محمد', lbl_phone: 'رقم الموبايل', lbl_rating: 'التقييم',
@@ -232,20 +366,41 @@
         btn_submit_rev: 'إرسال الرأي', rev_empty: 'كن أول من يشارك رأيه في فرع المنهل.',
         rev_err: 'من فضلك اكتب الاسم ورقم الموبايل (10 أرقام على الأقل) ورأيك.',
         rev_ok: 'شكراً لك! تم إضافة رأيك بنجاح.',
-        footer_text: '© 2026 مجمع فنادق أكوا هاوس — فرع المنهل (مدينة نصر)'
+        footer_text: '© 2026 مجمع فنادق أكوا هاوس — فرع المنهل'
       },
       en: {
-        home: 'Home Portal', nav_title: 'Aqua House — Al-Manhal', inquiry: 'Inquire',
-        hotel_name: 'Aqua House Hotel', branch_name: 'Al-Manhal Branch — Nasr City',
-        hero_desc: 'Double & triple rooms, standard suite, VIP suite with 2 bathrooms, and bridal prep room.',
-        double_title: 'Double Room', double_desc: 'Comfortable, air-conditioned double room fully equipped for a quiet stay.',
-        triple_title: 'Triple Room', triple_desc: 'Spacious triple room ideal for friends or small families.',
-        suite_title: 'Standard Suite', suite_desc: 'Spacious hotel suite offering high privacy and distinguished service.',
-        vip_title: 'VIP Suite', vip_desc: 'Luxury suite featuring 2 bathrooms and top-tier amenities.',
-        bride_title: 'Bridal Prep Room', bride_desc: 'Specially equipped with lighting, mirrors, and ample space for bridal preparation and photoshoots.',
-        rules_title: 'Al-Manhal Branch Policies',
-        rule1_t: 'Egyptians Only', rule1_d: 'Accommodation and booking are available for Egyptians only.',
-        rule2_t: 'Official ID Required', rule2_d: 'Present a valid National ID upon check-in.',
+        home: 'Home Portal', nav_title: 'Aqua House — Al-Manhal', book: 'Book',
+        hotel_name: 'Aqua House Hotel', branch_name: 'Al-Manhal Branch',
+        address: 'Nasr City — 8th District — Hassan El-Maamoun St, next to Al-Manhal School.',
+        cap_double: 'Capacity: 2 Guests Only', room_double: 'Double Room',
+        desc_double: 'Comfortable stay for 2 guests only, accommodation included • Check-in 1:00 PM — Check-out 11:00 AM.',
+        cap_triple: 'Capacity: 3 Guests Only', room_triple: 'Triple Room',
+        desc_triple: 'Stay for 3 guests only, accommodation included • Check-in 1:00 PM — Check-out 11:00 AM.',
+        cap_suite: 'Capacity: Up to 4 Guests', room_suite: 'Standard Suite',
+        desc_suite: 'Spacious suite for up to 4 guests, accommodation included • Check-in 1:00 PM — Check-out 11:00 AM.',
+        cap_vip: 'Capacity: Up to 4 Guests (2 Bathrooms)', room_vip: 'VIP Suite (2 Bathrooms)',
+        desc_vip: 'Distinguished suite for up to 4 guests featuring 2 bathrooms • Check-in 1:00 PM — Check-out 11:00 AM.',
+        badge_bride: 'Bridal Prep', room_bride: 'Bridal Prep Room', room_bride_short: 'Bridal Room',
+        desc_bride: 'Dedicated for bridal preparation & photoshoot; makeup artist, photographer & any number of guests allowed free of charge • Check-in 10:00 AM — Check-out end of day after wedding • No adhesives on walls.',
+        lbl_price_night: 'Rate / Night', lbl_price: 'Price', lbl_deposit: 'Deposit', lbl_deposit_ref: 'Refundable Deposit', lbl_stay: 'Accommodation',
+        currency: 'EGP', p_500: '500 EGP', p_1000: '1,000 EGP', p_1150: '1,150 EGP', p_1250: '1,250 EGP', p_1600: '1,600 EGP', p_1800: '1,800 EGP', p_3000: '3,000 EGP',
+        prices_title: 'Prices Table', prices_sub: 'Rates include accommodation only',
+        th_type: 'Type', th_cap: 'Capacity / Duration', td_cap_2: '2 Guests Only', td_cap_3: '3 Guests Only', td_cap_4: 'Up to 4 Guests',
+        calc_title: 'Estimated Stay Cost Calculator', lbl_unit_type: 'Unit Type', lbl_nights: 'Number of Nights', lbl_total_checkin: 'Total at Check-in',
+        opt_double: 'Double Room (1,150 EGP / night)', opt_triple: 'Triple Room (1,250 EGP / night)',
+        opt_suite: 'Standard Suite (1,600 EGP / night)', opt_vip: 'VIP Suite 2 Bathrooms (1,800 EGP / night)', opt_bride: 'Bridal Prep Room (3,000 EGP)',
+        cancel_badge: 'Permanent Rules & Policies', cancel_title: 'Cancellation Policy',
+        cancel_same: 'Same Day', cancel_same_desc: '50% of one night rate deducted',
+        cancel_48: '24 to 48 Hours Before', cancel_48_desc: '25% of one night rate deducted',
+        cancel_5d: '3 to 5 Days Before', cancel_5d_desc: '15% of the deposit deducted',
+        cancel_week: '1 Week Before', cancel_week_desc: '10% of the deposit deducted',
+        rules_title: 'Check-in, Check-out & Guest Policies',
+        rule1_t: 'Rooms & Suites Hours', rule1_d: 'Check-in at 1:00 PM and check-out at 11:00 AM.',
+        rule2_t: 'Bridal Room Hours', rule2_d: 'Check-in at 10:00 AM and check-out end of day after wedding; makeup artist, photographer & any number allowed free; no adhesives on walls.',
+        rule3_t: 'ID Proof', rule3_d: 'Valid National IDs required for all guests.',
+        rule4_t: 'Married Couples', rule4_d: 'Husband’s name must be listed on wife’s National ID (marriage certificate alone is not accepted).',
+        rule5_t: 'Booking & Inquiries', rule5_d: 'Phone calls only (no website or WhatsApp bookings).',
+        map_btn: 'Location on Google Maps',
         reviews_badge: 'Guest Reviews', reviews_title: 'Share Your Experience',
         reviews_sub: 'To add your review, please enter your name and mobile number first, then write your feedback.',
         lbl_name: 'Full Name', ph_name: 'e.g. Ahmed Mohamed', lbl_phone: 'Mobile Number', lbl_rating: 'Rating',
@@ -256,17 +411,38 @@
         footer_text: '© 2026 Aqua House Hotels — Al-Manhal Branch'
       },
       fr: {
-        home: 'Accueil', nav_title: 'Aqua House — Al-Manhal', inquiry: 'Infos',
-        hotel_name: 'Hôtel Aqua House', branch_name: 'Branche Al-Manhal — Nasr City',
-        hero_desc: 'Chambres doubles et triples, suite standard, suite VIP (2 SDB) et chambre mariée.',
-        double_title: 'Chambre Double', double_desc: 'Chambre double confortable et climatisée pour un séjour calme.',
-        triple_title: 'Chambre Triple', triple_desc: 'Chambre triple spacieuse idéale pour amis ou petites familles.',
-        suite_title: 'Suite Standard', suite_desc: 'Suite spacieuse offrant intimité et service de qualité.',
-        vip_title: 'Suite VIP', vip_desc: 'Suite de luxe avec 2 salles de bain et équipements haut de gamme.',
-        bride_title: 'Chambre Préparation Mariée', bride_desc: 'Équipée d’éclairage, miroirs et espace idéal pour la mariée et les séances photo.',
-        rules_title: 'Conditions de la Branche Al-Manhal',
-        rule1_t: 'Égyptiens uniquement', rule1_d: 'Réservé aux Égyptiens uniquement.',
-        rule2_t: 'Pièce d’identité officielle', rule2_d: 'Présentation de la carte d’identité nationale valide à l’arrivée.',
+        home: 'Accueil', nav_title: 'Aqua House — Al-Manhal', book: 'Réserver',
+        hotel_name: 'Hôtel Aqua House', branch_name: 'Branche Al-Manhal',
+        address: 'Nasr City — 8e Quartier — Rue Hassan El-Maamoun, à côté de l’école Al-Manhal.',
+        cap_double: 'Capacité : 2 personnes uniquement', room_double: 'Chambre Double',
+        desc_double: 'Séjour confortable pour 2 personnes uniquement, hébergement inclus • Arrivée 13h00 — Départ 11h00.',
+        cap_triple: 'Capacité : 3 personnes uniquement', room_triple: 'Chambre Triple',
+        desc_triple: 'Séjour pour 3 personnes uniquement, hébergement inclus • Arrivée 13h00 — Départ 11h00.',
+        cap_suite: 'Capacité : jusqu’à 4 personnes', room_suite: 'Suite Standard',
+        desc_suite: 'Suite spacieuse jusqu’à 4 personnes, hébergement inclus • Arrivée 13h00 — Départ 11h00.',
+        cap_vip: 'Capacité : jusqu’à 4 personnes (2 SDB)', room_vip: 'Suite VIP (2 Salles de bain)',
+        desc_vip: 'Suite distinguée jusqu’à 4 personnes avec 2 salles de bain • Arrivée 13h00 — Départ 11h00.',
+        badge_bride: 'Préparation Mariée', room_bride: 'Chambre Préparation Mariée', room_bride_short: 'Chambre Mariée',
+        desc_bride: 'Dédiée à la préparation de la mariée et photos ; maquilleur, photographe et invités gratuits • Arrivée 10h00 — Départ en fin de journée • Interdiction de coller sur les murs.',
+        lbl_price_night: 'Tarif / Nuit', lbl_price: 'Tarif', lbl_deposit: 'Caution', lbl_deposit_ref: 'Caution Remboursable', lbl_stay: 'Hébergement',
+        currency: 'EGP', p_500: '500 EGP', p_1000: '1,000 EGP', p_1150: '1,150 EGP', p_1250: '1,250 EGP', p_1600: '1,600 EGP', p_1800: '1,800 EGP', p_3000: '3,000 EGP',
+        prices_title: 'Tableau des Tarifs', prices_sub: 'Tarifs incluant l’hébergement uniquement',
+        th_type: 'Type', th_cap: 'Capacité / Durée', td_cap_2: '2 personnes uniquement', td_cap_3: '3 personnes uniquement', td_cap_4: 'Jusqu’à 4 personnes',
+        calc_title: 'Calculateur de Coût de Séjour', lbl_unit_type: 'Type d’unité', lbl_nights: 'Nombre de nuits', lbl_total_checkin: 'Total à l’arrivée',
+        opt_double: 'Chambre Double (1,150 EGP / nuit)', opt_triple: 'Chambre Triple (1,250 EGP / nuit)',
+        opt_suite: 'Suite Standard (1,600 EGP / nuit)', opt_vip: 'Suite VIP 2 SDB (1,800 EGP / nuit)', opt_bride: 'Chambre Mariée (3,000 EGP)',
+        cancel_badge: 'Règles Permanentes', cancel_title: 'Politique d’Annulation',
+        cancel_same: 'Le Jour Même', cancel_same_desc: '50% du tarif d’une nuit déduit',
+        cancel_48: '24 à 48 Heures Avant', cancel_48_desc: '25% du tarif d’une nuit déduit',
+        cancel_5d: '3 à 5 Jours Avant', cancel_5d_desc: '15% de la caution déduite',
+        cancel_week: '1 Semaine Avant', cancel_week_desc: '10% de la caution déduite',
+        rules_title: 'Horaires d’Arrivée, Départ & Conditions',
+        rule1_t: 'Horaires Chambres & Suites', rule1_d: 'Arrivée à 13h00 et départ à 11h00.',
+        rule2_t: 'Horaires Chambre Mariée', rule2_d: 'Arrivée à 10h00 et départ en fin de journée après le mariage ; maquilleur, photographe et invités gratuits ; interdit de coller sur les murs.',
+        rule3_t: 'Pièce d’identité', rule3_d: 'Cartes d’identité nationales requises pour tous les clients.',
+        rule4_t: 'Couples mariés', rule4_d: 'Le nom du mari doit figurer sur la carte d’identité de l’épouse (acte de mariage seul non accepté).',
+        rule5_t: 'Réservation & Infos', rule5_d: 'Par téléphone uniquement (pas de réservation sur le site ou WhatsApp).',
+        map_btn: 'Voir sur Google Maps',
         reviews_badge: 'Avis Clients', reviews_title: 'Partagez Votre Expérience',
         reviews_sub: 'Pour laisser un avis, veuillez saisir votre nom et mobile, puis votre commentaire.',
         lbl_name: 'Nom Complet', ph_name: 'ex: Ahmed Mohamed', lbl_phone: 'Numéro de Mobile', lbl_rating: 'Note',
@@ -295,6 +471,7 @@
       document.querySelectorAll('.lang-btn').forEach(btn => {
         btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
       });
+      if (window.calculateManhalStay) window.calculateManhalStay();
     };
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -324,6 +501,19 @@
         if (img) { img.style.opacity = '0.35'; setTimeout(() => { img.src = src; img.style.opacity = '1'; }, 150); }
         if (btn && btn.parentElement) { btn.parentElement.querySelectorAll('.room-thumb').forEach(t => t.classList.remove('active')); btn.classList.add('active'); }
       };
+
+      window.calculateManhalStay = () => {
+        const sel = document.getElementById('manhalUnitSelect'), nightsEl = document.getElementById('manhalNights'), subEl = document.getElementById('manhalSubtotal'), depEl = document.getElementById('manhalDeposit'), totEl = document.getElementById('manhalTotal');
+        if (!sel || !nightsEl || !subEl || !depEl || !totEl) return;
+        const rate = Number(sel.value) || 0, deposit = Number(sel.options[sel.selectedIndex].getAttribute('data-deposit')) || 0;
+        let nights = Math.max(1, parseInt(nightsEl.value, 10) || 1); if (nights > 30) nights = 30;
+        const subtotal = rate * nights;
+        const cur = t('currency');
+        subEl.textContent = subtotal.toLocaleString('en-US') + ' ' + cur;
+        depEl.textContent = deposit.toLocaleString('en-US') + ' ' + cur;
+        totEl.textContent = (subtotal + deposit).toLocaleString('en-US') + ' ' + cur;
+      };
+      window.calculateManhalStay();
 
       const lb = document.getElementById('imgLightbox'), lbImg = document.getElementById('lightboxImg'), lbCap = document.getElementById('lightboxCaption');
       window.openLightbox = (src, cap) => { lbImg.src = src; lbCap.textContent = cap || ''; lb.classList.remove('hidden'); lb.classList.add('flex'); document.body.style.overflow = 'hidden'; };
